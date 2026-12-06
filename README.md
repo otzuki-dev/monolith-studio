@@ -85,9 +85,9 @@ bun run dev      # http://localhost:3101
 bun run build    # static export-compatible build
 ```
 
-The GitHub Pages build is produced by `.github/workflows/pages.yml`
-(`STATIC_EXPORT=1`, base path `/monolith-studio`); the app itself stays a normal
-Next.js server build.
+The live preview is a static export of the same app (`STATIC_EXPORT=1`, base
+path `/monolith-studio`) published from the `gh-pages` branch. Locally the
+project stays a normal Next.js server build — `next start` works as usual.
 
 ## Structure
 
