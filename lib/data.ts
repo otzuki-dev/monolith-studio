@@ -136,9 +136,9 @@ export const projects: Project[] = [
         swatch: 'stone',
       },
     ],
-    image: `${ASSET_BASE}/images/02_projects_blueprints_dossier-1.jpg`,
+    image: `${ASSET_BASE}/images/archive/basalt.png`,
     imageAlt:
-      'Brutalist black concrete archive cantilevered over a moss-covered lava field under a cold Icelandic sky.',
+      'Axonometric render of the black basalt archive: a cantilevered concrete volume over a dark glazed recess, standing on a lava plain under an overcast Icelandic sky.',
     tone: 'basalt',
     massing: [
       { x: -7, y: 0, z: -6, w: 14, h: 2.5, d: 12, kind: 'concrete' },
@@ -232,9 +232,9 @@ export const projects: Project[] = [
         swatch: 'timber',
       },
     ],
-    image: `${ASSET_BASE}/images/02_projects_blueprints_dossier-1.jpg`,
+    image: `${ASSET_BASE}/images/archive/cliff.png`,
     imageAlt:
-      'Dark concrete house with a long cantilevered living plate above a coastal cliff landscape.',
+      'Sunset render of the Kanto cliff residence: a long cantilevered living plate above the slope, glass reflecting the last light.',
     tone: 'cliff',
     massing: [
       { x: -10, y: 2.4, z: -3, w: 17, h: 1.1, d: 7, kind: 'dark' },
@@ -327,9 +327,9 @@ export const projects: Project[] = [
         swatch: 'stone',
       },
     ],
-    image: `${ASSET_BASE}/images/02_projects_blueprints_dossier-1.jpg`,
+    image: `${ASSET_BASE}/images/archive/pavilion.png`,
     imageAlt:
-      'Long-span concrete civic pavilion with a heavy dark roof and a glazed public arcade.',
+      'Render of the Nordic dialogue pavilion: a thin floating roof slab on slender columns above a glazed hall, under a bright Nordic sky.',
     tone: 'pavilion',
     massing: [
       { x: -11, y: 0, z: -6, w: 22, h: 1.2, d: 12, kind: 'concrete' },
@@ -422,9 +422,9 @@ export const projects: Project[] = [
         swatch: 'stone',
       },
     ],
-    image: `${ASSET_BASE}/images/03_spatial_transitions_flythrough-1.jpg`,
+    image: `${ASSET_BASE}/images/archive/void.png`,
     imageAlt:
-      'Raw concrete interior with diagonal shear walls, light slits and a timber floor at the base of a sculptural stair.',
+      'Morning render of Atelier Void: board-formed concrete volumes around a sunken courtyard, with a glazed studio wall.',
     tone: 'void',
     massing: [
       { x: -7, y: 0, z: -5, w: 6, h: 6, d: 10, kind: 'concrete' },
@@ -836,5 +836,6 @@ export const practice = {
     { label: 'B Corp score', value: '112.4' },
   ],
 } as const;
+
 
 
