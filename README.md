@@ -26,7 +26,7 @@ telemetry, projection modes and solar shadows instead of a marketing hero.
   axonometric, section, tactile specimen), scale bars, compass bearings and
   material metrics; each project has a static page with generated section and
   elevation drawings.
-- **Spatial** — a four-stage fly-through with camera parameters and survey beacons.
+- **Spatial** — a rendered four-stage camera fly-through with live playback, camera parameters and survey beacons.
 - **Practice** — manifesto, five disciplines, a four-stage process, team, three
   offices and a validated brief form.
 
