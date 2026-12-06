@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+2:"/monolith-studio/_next/static/chunks/3qfy96eoyh-ek.js"
+3:"/monolith-studio/_next/static/chunks/0l2yyojkn-aq4.js"
+4:I[80492,["$2","$3"],"ThemeProvider"]
+5:I[79641,["$2","$3"],"default"]
+6:I[39756,["$2","$3"],"default"]
+7:I[37457,["$2","$3"],"default"]
+8:I[22016,["$2","$3"],""]
+f:"/monolith-studio/_next/static/chunks/0wht-dvc99lzi.js"
+10:I[52404,["$2","$3","$f"],"default"]
+11:I[13847,["$2","$3","$f"],"default"]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+:HL["/monolith-studio/_next/static/chunks/19fdejga8ooi7.css","style"]
+:HL["/monolith-studio/_next/static/chunks/08nz_aeymg-5t.css","style"]
+:HL["/monolith-studio/_next/static/chunks/2ztg061whubj9.css","style"]
+a:X
+d:X
+d:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","main",null,{"data-archive-hud":true,"children":["$","$L10",null,{}]}],["$","$L11",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/monolith-studio/_next/static/chunks/2ztg061whubj9.css","precedence":"next"}],["$","script","script-0",{"src":"/monolith-studio/_next/static/chunks/0wht-dvc99lzi.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$a"}}]]
+b:[["children",{"s":"archive","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/monolith-studio/_next/static/chunks/19fdejga8ooi7.css","precedence":"next"}],["$","script","script-0",{"src":"/monolith-studio/_next/static/chunks/3qfy96eoyh-ek.js","async":true}],["$","script","script-1",{"src":"/monolith-studio/_next/static/chunks/0l2yyojkn-aq4.js","async":true}]],["$","html",null,{"lang":"en","data-theme":"industrial","suppressHydrationWarning":true,"className":"BboVrW_variable nw7kYW_variable euLfRW_variable E7jbYq_variable XRTl0q_variable dx4leq_variable Yv0uZa_variable EhL9sW_variable EoBpXq_variable _6VJc_G_variable","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem('monolith-theme');if(t==='industrial'||t==='swiss'||t==='bunker'||t==='megalith'){document.documentElement.dataset.theme=t}}catch(e){}})();"}}]}],["$","body",null,{"children":["$","$L4",null,{"children":[["$","div",null,{"className":"gridBg","aria-hidden":"true"}],["$","a",null,{"href":"#main","className":"skipLink","children":"Skip to content"}],["$","div",null,{"className":"page","children":[["$","$L5",null,{}],["$","div",null,{"id":"main","className":"pageBody","tabIndex":-1,"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","main",null,{"className":"sxuMuG_page","children":["$","div",null,{"className":"sxuMuG_panel","children":[["$","span",null,{"className":"lbl accent","children":"+ ERROR // SECTION_NOT_FOUND"}],["$","h1",null,{"className":"sxuMuG_title","children":"This mass was never cast."}],["$","p",null,{"className":"sxuMuG_text","children":"The requested dossier, coordinate or field note is not held in the archive. Check the spatial index for the four built works, or return to the viewport."}],["$","dl",null,{"className":"sxuMuG_meta","children":[["$","div",null,{"children":[["$","dt",null,{"children":"RESPONSE"}],["$","dd",null,{"children":"404 // NO RECORD"}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"DATUM"}],["$","dd",null,{"children":"WGS84 // STABLE"}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"ARCHIVE"}],["$","dd",null,{"children":"04 DOSSIERS"}]]}]]}],["$","div",null,{"className":"sxuMuG_actions","children":[["$","$L8",null,{"href":"/","className":"btn btnAccent","children":["Return to viewport ",["$","span",null,{"aria-hidden":"true","children":"→"}]]}],["$","$L8",null,{"href":"/archive","className":"btn","children":"Open spatial index"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/monolith-studio/_next/static/chunks/08nz_aeymg-5t.css","precedence":"next"}]]]}]}],["$","footer",null,{"className":"EHP_iG_status","children":[["$","div",null,{"className":"EHP_iG_statusLeft","children":[["$","span",null,{"className":"EHP_iG_statusStrong","children":[["$","span",null,{"className":"plus","children":"+"}]," SYSTEM: OPERATIONAL"]}],["$","span",null,{"className":"EHP_iG_statusSep","aria-hidden":"true","children":"//"}],["$","span",null,{"className":"EHP_iG_statusHideSm","children":"SYS_FRAME: 60FPS"}],["$","span",null,{"className":"EHP_iG_statusSep","aria-hidden":"true","children":"//"}],["$","span",null,{"className":"EHP_iG_statusHideSm","children":"SCALE 1:100 METRIC"}]]}],["$","div",null,{"className":"EHP_iG_statusRight","children":[["$","span",null,{"className":"EHP_iG_statusHideMd","children":"GRID SNAP: 4PX DETERMINISTIC"}],["$","span",null,{"className":"EHP_iG_statusSep","aria-hidden":"true","children":"//"}],["$","span",null,{"className":"EHP_iG_statusStrong","children":"© MONOLITH STUDIO MMXXVI"}]]}],["$","span",null,{"className":"EHP_iG_statusAltLeft","children":"Monolith — Spatial & Architectural Practice"}],["$","span",null,{"className":"EHP_iG_statusAltRight","children":"Oslo / Kyoto / Zurich — MMXXVI"}]]}]]}]]}]}]]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"02 Projects & Blueprints — MONOLITH"}],["$","meta","1",{"name":"description","content":"Four built dossiers from MONOLITH: exterior renders, axonometric wireframes, sections and tactile material specimens with full specification data."}],["$","meta","2",{"property":"og:title","content":"MONOLITH — Spatial & Architectural Practice"}],"$L1a","$L1b","$L1c","$L1d","$L1e"]}]}],null]}],"$L1f"]}],"p":"$@20","v":null,"s":"$a"}},"a":"$@21","u":"$@22","b":"5T_XFmOvv8lBgmrgKJXYl"}
+14:null
+1a:["$","meta","3",{"property":"og:description","content":"Interactive spatial research, brutalist massing and built work from Oslo, Kyoto and Zurich."}]
+1b:["$","meta","4",{"property":"og:type","content":"website"}]
+1c:["$","meta","5",{"name":"twitter:card","content":"summary"}]
+1d:["$","meta","6",{"name":"twitter:title","content":"MONOLITH — Spatial & Architectural Practice"}]
+1e:["$","meta","7",{"name":"twitter:description","content":"Interactive spatial research, brutalist massing and built work from Oslo, Kyoto and Zurich."}]
+1f:["$","meta",null,{"name":"next-size-adjust","content":""}]
+a:300
+22:true
+a:C
+21:0
+c:"$undefined"
+9:"$undefined"
+20:"$undefined"
+15:"$undefined"
