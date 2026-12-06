@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MONOLITH — wide composition v3</title>
+<style>
+  @font-face { font-family: 'Instrument'; src: url('fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Grotesk'; src: url('fonts/space-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+  @font-face { font-family: 'GMon'; src: url('fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  :root { --acc: #ff5a1f; --ink: #f2efe9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0b0c; }
+  body { font-family: 'Grotesk', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0b0c; }
+  .bg { position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 75%); }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(0,0,0,.62) 100%); }
+  .halo { position: absolute; border-radius: 999px; filter: blur(90px); background: radial-gradient(circle, rgba(255,90,31,.5), rgba(255,90,31,0) 70%); opacity: 0; }
+  .scene { position: absolute; inset: 0; display: none; }
+
+  .kicker { position: absolute; font-family: 'GMon'; font-size: 20px; letter-spacing: .34em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
+  .meta { position: absolute; font-family: 'GMon'; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: #6f6f76; white-space: nowrap; text-align: right; }
+  .h1 { font-family: 'Instrument'; font-weight: 400; line-height: .92; letter-spacing: .01em; }
+  .mono { font-family: 'GMon'; text-transform: uppercase; }
+
+  .mock { position: absolute; background: #111113; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; box-shadow: 0 60px 160px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.6); }
+  .mockBar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 16px; background: #17171a; border-bottom: 1px solid rgba(255,255,255,.08); border-radius: 12px 12px 0 0; }
+  .mockBar i { width: 11px; height: 11px; border-radius: 50%; display: block; background: #3a3a3e; }
+  .mockBar i:nth-child(1) { background: #4a2a22; }
+  .mockBar i:nth-child(2) { background: #453a22; }
+  .mockBar i:nth-child(3) { background: #22392c; }
+  .mockUrl { margin-left: 14px; font-family: 'GMon'; font-size: 12px; letter-spacing: .12em; color: #8a8a90; background: #101012; border: 1px solid rgba(255,255,255,.07); border-radius: 6px; padding: 4px 14px; white-space: nowrap; }
+  .mockBody { position: relative; overflow: hidden; background: #0b0b0c; border-radius: 0 0 11px 11px; }
+  .mockBody img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .pageImg { position: absolute; top: 0; left: 0; width: 100%; height: auto !important; object-fit: unset !important; }
+  .pinHeader { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; z-index: 4; box-shadow: 0 1px 0 rgba(0,0,0,.5), 0 14px 26px rgba(0,0,0,.35); }
+  .pinHeader img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+
+  .phone { position: absolute; border-radius: 46px; background: #101012; border: 10px solid #1c1c1f; box-shadow: 0 60px 130px rgba(0,0,0,.8), inset 0 0 0 2px rgba(255,255,255,.08); overflow: hidden; }
+  .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+  .note { position: absolute; display: flex; align-items: center; gap: 12px; }
+  .note .dot { width: 8px; height: 8px; background: var(--acc); flex: none; }
+  .note .tx { font-family: 'GMon'; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .note .tx small { display: block; color: #77777e; font-size: 13px; letter-spacing: .14em; margin-top: 4px; }
+
+  /* highlight boxes with corner brackets */
+  .hl { position: absolute; border: 1px solid rgba(255,90,31,.55); opacity: 0; }
+  .hl i { position: absolute; width: 10px; height: 10px; border: 2px solid var(--acc); }
+  .hl i:nth-child(1) { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+  .hl i:nth-child(2) { right: -2px; top: -2px; border-left: 0; border-bottom: 0; }
+  .hl i:nth-child(3) { left: -2px; bottom: -2px; border-right: 0; border-top: 0; }
+  .hl i:nth-child(4) { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+  .hl .tag { position: absolute; left: 0; top: -26px; font-family: 'GMon'; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); white-space: nowrap; background: rgba(11,11,12,.85); padding: 3px 7px; border: 1px solid rgba(255,90,31,.35); }
+
+  .cursor { position: absolute; width: 12px; height: 12px; border: 2px solid var(--acc); border-radius: 50%; opacity: 0; z-index: 30; }
+  .cursor::after { content: ''; position: absolute; inset: -13px; border: 1px solid rgba(255,90,31,.45); border-radius: 50%; }
+
+  .swatchRow { position: absolute; display: flex; gap: 14px; }
+  .sw { width: 26px; height: 26px; border: 1px solid rgba(255,255,255,.35); }
+  .sw1 { background: #ff5a1f; } .sw2 { background: #f1efe9; } .sw3 { background: #b7382c; } .sw4 { background: #d9c7a8; }
+
+  .themeList { position: absolute; }
+  .themeRow { position: absolute; left: 0; display: flex; align-items: center; gap: 18px; height: 84px; }
+  .themeRow .nm { font-family: 'Instrument'; font-size: 56px; line-height: 1; color: #3f3f45; }
+  .themeRow .sq { width: 10px; height: 10px; background: #2a2a2e; }
+  .themeRow .ix { font-family: 'GMon'; font-size: 14px; letter-spacing: .2em; color: #45454a; width: 34px; }
+  .themeBar { position: absolute; width: 3px; background: var(--acc); left: -28px; }
+
+  .card { position: absolute; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); padding: 28px 30px; }
+  .card::before { content: ''; position: absolute; left: -1px; top: -1px; width: 44px; height: 2px; background: var(--acc); }
+  .card .num { font-family: 'GMon'; font-size: 13px; letter-spacing: .24em; color: var(--acc); }
+  .card .ttl { font-family: 'Grotesk'; font-weight: 500; font-size: 29px; margin-top: 14px; letter-spacing: -.01em; }
+  .card .dsc { font-family: 'GMon'; font-size: 13px; letter-spacing: .1em; color: #8b8b92; margin-top: 8px; line-height: 1.5; text-transform: uppercase; }
+
+  .dim { position: absolute; display: flex; align-items: center; gap: 18px; opacity: 0; }
+  .dim .ln { height: 1px; background: repeating-linear-gradient(90deg, rgba(242,239,233,.45) 0 8px, transparent 8px 16px); flex: 1; }
+  .dim .lb { font-family: 'GMon'; font-size: 14px; letter-spacing: .2em; color: #7c7c82; white-space: nowrap; }
+
+  .pulse { position: absolute; width: 20px; height: 20px; border: 1px solid var(--acc); }
+  .pulse .ring { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 1px solid rgba(255,90,31,.8); border-radius: 50%; }
+
+  .prog { position: absolute; width: 2px; background: rgba(255,255,255,.12); }
+  .prog .fill { position: absolute; left: 0; top: 0; width: 2px; background: var(--acc); }
+  .prog .cap { position: absolute; left: 18px; font-family: 'GMon'; font-size: 12px; letter-spacing: .18em; color: #7c7c82; text-transform: uppercase; white-space: nowrap; }
+  .sceneCap { position: absolute; font-family: 'GMon'; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .sceneCap small { display: block; color: #77777e; font-size: 13px; letter-spacing: .12em; margin-top: 6px; }
+
+  .rule { position: absolute; height: 4px; background: var(--acc); }
+  .outroTitle { font-family: 'Instrument'; font-weight: 400; font-size: 132px; letter-spacing: .02em; white-space: nowrap; }
+  .credit { font-family: 'GMon'; font-size: 15px; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); }
+  .credit b { color: var(--acc); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+  <div class="halo" id="halo" style="left:560px;top:120px;width:900px;height:900px"></div>
+  <div class="vignette"></div>
+
+  <section class="scene" id="s1">
+    <div class="rule" id="s1Rule" style="left:96px;top:296px;width:0"></div>
+    <div class="kicker" id="s1K" style="left:96px;top:338px">+ Monolith / Dossier MMXXVI</div>
+    <div id="s1M" style="position:absolute;left:88px;top:388px;width:1760px;height:310px;overflow:hidden">
+      <div class="h1" id="s1T" style="font-size:240px">MONOLITH</div>
+    </div>
+    <div id="s1S" style="position:absolute;left:96px;top:724px;font-family:'GMon';font-size:23px;letter-spacing:.4em;text-transform:uppercase;color:#c9c9c9">Spatial &amp; Architectural Practice</div>
+    <div class="swatchRow" id="s1W" style="left:96px;top:812px">
+      <span class="sw sw1"></span><span class="sw sw2"></span><span class="sw sw3"></span><span class="sw sw4"></span>
+    </div>
+    <div id="s1Meta" style="position:absolute;left:1270px;top:790px;width:554px;font-family:'GMon';font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#6f6f76;text-align:right;line-height:2.1">Four themes<br>Six breakpoints<br>Zero UI libraries</div>
+    <div id="s1Cr" style="position:absolute;left:1270px;top:900px;width:554px;text-align:right;font-family:'GMon';font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#c9c9c9">Design &amp; code — <b style="color:#ff5a1f;font-weight:500">OTZUKI</b></div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2K" style="left:96px;top:56px">01 / Interactive viewport</div>
+    <div class="meta" id="s2M" style="right:96px;top:56px">Modes / projection / solar study / anchors</div>
+    <div class="mock" id="s2Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio</span></div>
+      <div class="mockBody" id="s2Body">
+        <img id="s2A" src="shots/home-shaded.png" alt="">
+        <img id="s2B" src="shots/home-wireframe.png" alt="" style="clip-path:inset(0 100% 0 0)">
+        <img id="s2C" src="shots/home-solar.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div class="hl" id="s2H1"><i></i><i></i><i></i><i></i><span class="tag">View modes</span></div>
+    <div class="hl" id="s2H2"><i></i><i></i><i></i><i></i><span class="tag">Projection</span></div>
+    <div class="hl" id="s2H3"><i></i><i></i><i></i><i></i><span class="tag">Solar time</span></div>
+    <div class="hl" id="s2H4"><i></i><i></i><i></i><i></i><span class="tag">Camera anchor</span></div>
+    <div class="hl" id="s2H5"><i></i><i></i><i></i><i></i><span class="tag">Live telemetry</span></div>
+    <div class="cursor" id="s2Cur"></div>
+    <div class="note" id="s2N" style="left:320px;top:1018px">
+      <span class="dot"></span><span class="tx">Four view modes, four projections<small>Shaded / wireframe / X-ray / solar — perspective, axonometric, plan, elevation</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3K" style="left:96px;top:56px">02 / Practice / scroll</div>
+    <div class="meta" id="s3M" style="right:96px;top:56px">Manifesto → disciplines → process → team → brief</div>
+    <div class="mock" id="s3Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio/practice</span></div>
+      <div class="mockBody" id="s3Body">
+        <img class="pageImg" id="s3Img" src="shots/practice-full.png" alt="">
+        <div class="pinHeader" id="s3Pin" style="height:68px"><img src="shots/practice-full.png" alt=""></div>
+      </div>
+    </div>
+    <div class="prog" id="s3Prog" style="left:1586px;top:214px;height:752px"><div class="fill" id="s3Fill"></div></div>
+    <div class="sceneCap" id="s3Cap" style="left:96px;top:1012px">Long-form page<small>Manifesto, five disciplines, four-stage process, team, brief form</small></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker" id="s4K" style="left:96px;top:56px">03 / Four themes</div>
+    <div class="meta" id="s4M" style="right:96px;top:56px">Same routes / same data / four anatomies</div>
+    <div class="mock" id="s4Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio</span></div>
+      <div class="mockBody" id="s4Body">
+        <img id="s4a" src="shots/home-industrial.png" alt="">
+        <img id="s4b" src="shots/home-swiss.png" alt="" style="clip-path:inset(0 100% 0 0)">
+        <img id="s4c" src="shots/home-bunker.png" alt="" style="clip-path:inset(0 100% 0 0)">
+        <img id="s4d" src="shots/home-megalith.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div class="themeList" id="s4List" style="left:1500px;top:300px;width:340px;height:420px">
+      <div class="themeBar" id="s4Bar" style="left:-28px;top:0;height:84px"></div>
+      <div class="themeRow" style="top:0"><span class="ix">A</span><span class="sq"></span><span class="nm">Industrial</span></div>
+      <div class="themeRow" style="top:96px"><span class="ix">B</span><span class="sq"></span><span class="nm">Swiss</span></div>
+      <div class="themeRow" style="top:192px"><span class="ix">C</span><span class="sq"></span><span class="nm">Bunker</span></div>
+      <div class="themeRow" style="top:288px"><span class="ix">D</span><span class="sq"></span><span class="nm">Megalith</span></div>
+    </div>
+    <div class="note" id="s4N" style="left:1500px;top:756px">
+      <span class="dot"></span><span class="tx">Light / dark anatomies<small>Type, grid and tone per theme</small></span>
+    </div>
+    <div class="note" id="s4N2" style="left:1500px;top:860px">
+      <span class="dot"></span><span class="tx">Applied before first paint<small>No flash of the wrong theme</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="kicker" id="s5K" style="left:96px;top:56px">04 / Archive dossier</div>
+    <div class="meta" id="s5M" style="right:96px;top:56px">Four works / four view tabs</div>
+    <div class="mock" id="s5Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio/archive</span></div>
+      <div class="mockBody" id="s5Body">
+        <img id="s5a" src="shots/archive-exterior.png" alt="">
+        <img id="s5b" src="shots/archive-axon.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div class="hl" id="s5H1"><i></i><i></i><i></i><i></i><span class="tag">View tabs</span></div>
+    <div class="hl" id="s5H2"><i></i><i></i><i></i><i></i><span class="tag">Dossier metrics</span></div>
+    <div class="cursor" id="s5Cur"></div>
+    <div class="note" id="s5N" style="left:96px;top:1012px">
+      <span class="dot"></span><span class="tx">One dossier, four views<small>Exterior, axonometric, section, tactile specimen</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="kicker" id="s6K" style="left:96px;top:56px">05 / Spatial fly-through</div>
+    <div class="meta" id="s6M" style="right:96px;top:56px">Four stages / camera spline / beacons</div>
+    <div class="mock" id="s6Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio/spatial</span></div>
+      <div class="mockBody" id="s6Body">
+        <img id="s6a" src="shots/spatial-stage1.png" alt="">
+        <img id="s6b" src="shots/spatial-stage2.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div class="hl" id="s6H1"><i></i><i></i><i></i><i></i><span class="tag">Stage switcher</span></div>
+    <div class="hl" id="s6H2"><i></i><i></i><i></i><i></i><span class="tag">Stage note</span></div>
+    <div class="pulse" id="s6P1"><span class="ring"></span></div>
+    <div class="pulse" id="s6P2"><span class="ring"></span></div>
+    <div class="note" id="s6N" style="left:96px;top:1012px">
+      <span class="dot"></span><span class="tx">Sequenced camera<small>Spline, grade and pitch per stage</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s7">
+    <div class="kicker" id="s7K" style="left:96px;top:56px">06 / Dossier / scroll</div>
+    <div class="meta" id="s7M" style="right:96px;top:56px">Swiss theme / monographic layout</div>
+    <div class="mock" id="s7Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio/archive/the-black-basalt-archive</span></div>
+      <div class="mockBody" id="s7Body">
+        <img class="pageImg" id="s7Img" src="shots/detail-swiss-full.png" alt="">
+        <div class="pinHeader" id="s7Pin" style="height:62px"><img src="shots/detail-swiss-full.png" alt=""></div>
+      </div>
+    </div>
+    <div class="prog" id="s7Prog" style="left:1586px;top:214px;height:752px"><div class="fill" id="s7Fill"></div></div>
+    <div class="sceneCap" id="s7Cap" style="left:96px;top:1012px">Metrics, narrative, section, elevation<small>Same data set, different typographic system</small></div>
+  </section>
+
+  <section class="scene" id="s8">
+    <div class="kicker" id="s8K" style="left:96px;top:56px">07 / Responsive system</div>
+    <div class="meta" id="s8M" style="right:96px;top:56px">320 → 1920 / six breakpoints</div>
+    <div class="mock" id="s8Mock">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio</span></div>
+      <div class="mockBody" id="s8Body"><img src="shots/home-industrial.png" alt=""></div>
+    </div>
+    <div class="phone" id="s8P2" style="width:300px;height:650px"><img src="shots/archive-swiss.png" alt=""></div>
+    <div class="phone" id="s8P" style="width:362px;height:783px"><img src="shots/home-mobile.png" alt=""></div>
+    <div class="dim" id="s8Dim" style="left:96px;top:880px;width:640px">
+      <span class="ln"></span>
+    </div>
+    <div class="note" id="s8N" style="left:1100px;top:1000px">
+      <span class="dot"></span><span class="tx">Rebuilt for touch<small>Nav, tabs, stages, form fields</small></span>
+    </div>
+    <div id="s8Ticks" style="position:absolute;left:96px;top:920px;width:640px;height:40px"></div>
+  </section>
+
+  <section class="scene" id="s9">
+    <div class="kicker" id="s9K" style="left:96px;top:56px">08 / Under the hood</div>
+    <div class="meta" id="s9M" style="right:96px;top:56px">No UI library / no image assets in hero</div>
+    <div id="s9Grid"></div>
+    <div class="note" id="s9N" style="left:96px;top:1000px">
+      <span class="dot"></span><span class="tx">One data source<small>Every view built from the same file</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s10">
+    <div class="rule" id="s10Rule" style="left:96px;top:340px;width:0"></div>
+    <div class="outroTitle" id="s10T" style="position:absolute;left:90px;top:372px">MONOLITH.STUDIO</div>
+    <div id="s10S" style="position:absolute;left:96px;top:558px;font-family:'GMon';font-size:21px;letter-spacing:.36em;text-transform:uppercase;color:#c9c9c9">Spatial &amp; Architectural Practice — Concept dossier 2026</div>
+    <div id="s10M" style="position:absolute;left:96px;top:668px;font-family:'GMon';font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#6f6f76">Next.js 16 &nbsp;/&nbsp; React 19 &nbsp;/&nbsp; CSS Modules &nbsp;/&nbsp; SVG</div>
+    <div class="credit" id="s10C" style="position:absolute;left:96px;top:724px">Design &amp; code — <b>OTZUKI</b></div>
+    <div class="swatchRow" id="s10W" style="left:96px;top:790px">
+      <span class="sw sw1"></span><span class="sw sw2"></span><span class="sw sw3"></span><span class="sw sw4"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const tw = (t, a, b) => cl((t - a) / (b - a));
+  const eOut = (x) => 1 - Math.pow(1 - x, 3);
+  const eExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const place = (el, x, y, w, h) => { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; };
+
+  const CARDS = [
+    ['01', 'Next.js 16', 'App Router, static output'],
+    ['02', 'React 19', 'client only where needed'],
+    ['03', 'Zero UI libraries', 'CSS Modules + theme tokens'],
+    ['04', 'Four themes', 'one codebase, four anatomies'],
+    ['05', 'SVG graphics', 'drawings generated from data'],
+    ['06', 'Ten routes', 'four dossiers + custom 404'],
+    ['07', 'WCAG-aware', 'keyboard, focus, live regions'],
+    ['08', 'Reduced motion', 'and safe-area padding'],
+  ];
+  const grid = $('s9Grid');
+  CARDS.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = '<div class="num">' + c[0] + '</div><div class="ttl">' + c[1] + '</div><div class="dsc">' + c[2] + '</div>';
+    grid.appendChild(el);
+  });
+
+  // breakpoint ticks for the responsive scene
+  const ticks = $('s8Ticks');
+  ['320', '390', '768', '1024', '1280', '1920'].forEach((v, i) => {
+    const el = document.createElement('div');
+    el.style.cssText = 'position:absolute;top:0;width:1px;height:14px;background:rgba(255,255,255,.35)';
+    el.style.left = (i / 5) * 640 + 'px';
+    const lb = document.createElement('span');
+    lb.textContent = v;
+    lb.style.cssText = 'position:absolute;left:6px;top:2px;font-family:GMon;font-size:12px;letter-spacing:.16em;color:#7c7c82';
+    el.appendChild(lb);
+    ticks.appendChild(el);
+  });
+
+  const MOCK_W = 1280, MOCK_X = 320, MOCK_Y = 150, BODY_H = 800, CHROME = 46;
+  const K = MOCK_W / 1440; // css px -> mock px
+
+  function layout() {
+    // viewport
+    $('s2Body').style.height = BODY_H + 'px';
+    place($('s2Mock'), MOCK_X, MOCK_Y, MOCK_W, CHROME + BODY_H);
+    // archive
+    $('s5Body').style.height = BODY_H + 'px';
+    place($('s5Mock'), MOCK_X, MOCK_Y, MOCK_W, CHROME + BODY_H);
+    // spatial
+    $('s6Body').style.height = BODY_H + 'px';
+    place($('s6Mock'), MOCK_X, MOCK_Y, MOCK_W, CHROME + BODY_H);
+    // themes
+    const tw2 = 1180, tx = 110, ty = 190, th = Math.round(tw2 * 1200 / 1920);
+    $('s4Body').style.height = th + 'px';
+    place($('s4Mock'), tx, ty, tw2, CHROME + th);
+    // scroll frames
+    const sw = 1280, sx = 320, sy = 150;
+    place($('s3Mock'), sx, sy, sw, CHROME + BODY_H);
+    $('s3Body').style.height = BODY_H + 'px';
+    place($('s7Mock'), sx, sy, sw, CHROME + BODY_H);
+    $('s7Body').style.height = BODY_H + 'px';
+    $('s3Img').style.width = sw + 'px';
+    $('s3Pin').querySelector('img').style.width = sw + 'px';
+    $('s7Img').style.width = sw + 'px';
+    $('s7Pin').querySelector('img').style.width = sw + 'px';
+    G.s3 = { max: Math.round(sw * $('s3Img').naturalHeight / $('s3Img').naturalWidth) - BODY_H };
+    G.s7 = { max: Math.round(sw * $('s7Img').naturalHeight / $('s7Img').naturalWidth) - BODY_H };
+    // responsive desktop
+    const rw = 1360, rx = 70, ry = 210, rh = Math.round(rw * 1200 / 1920);
+    $('s8Body').style.height = rh + 'px';
+    place($('s8Mock'), rx, ry, rw, CHROME + rh);
+    place($('s8P'), 1524, 176, 362, 783);
+    place($('s8P2'), 1140, 250, 300, 650);
+  }
+
+  // highlight helper: rect in 1440x900 css px -> mock space
+  function hlBox(el, rect, visible, tagPulse) {
+    const x = MOCK_X + rect[0] * K;
+    const y = MOCK_Y + CHROME + rect[1] * K;
+    place(el, Math.round(x) - 4, Math.round(y) - 4, Math.round(rect[2] * K) + 8, Math.round(rect[3] * K) + 8);
+    el.style.opacity = visible;
+    el.style.transform = 'scale(' + lerp(0.97, 1, visible) + ')';
+    el.style.transformOrigin = '50% 50%';
+  }
+
+  const scenes = [
+    { id: 's1', dur: 3.6, render: s1 },
+    { id: 's2', dur: 10.0, render: s2 },
+    { id: 's3', dur: 9.0, render: s3 },
+    { id: 's4', dur: 9.0, render: s4 },
+    { id: 's5', dur: 8.0, render: s5 },
+    { id: 's6', dur: 7.0, render: s6 },
+    { id: 's7', dur: 8.0, render: s7 },
+    { id: 's8', dur: 7.0, render: s8 },
+    { id: 's9', dur: 8.0, render: s9 },
+    { id: 's10', dur: 4.0, render: s10 },
+  ];
+  let start = 0;
+  scenes.forEach((s) => { s.start = start; start += s.dur; });
+  const TOTAL = start;
+  let G = {};
+
+  function s1(t) {
+    $('halo').style.opacity = 0.4 * eIO(tw(t, 0.2, 2.4));
+    $('s1Rule').style.width = Math.round(lerp(0, 176, eOut(tw(t, 0.15, 0.9)))) + 'px';
+    const k = eOut(tw(t, 0.35, 1.0));
+    $('s1K').style.opacity = k; $('s1K').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    $('s1T').style.transform = 'translateY(' + (1 - eExpo(tw(t, 0.45, 1.6))) * 310 + 'px)';
+    const s = eOut(tw(t, 1.3, 2.0));
+    $('s1S').style.opacity = s; $('s1S').style.transform = 'translateY(' + (1 - s) * 22 + 'px)';
+    const w = eOut(tw(t, 1.6, 2.3));
+    $('s1W').style.opacity = w; $('s1W').style.transform = 'translateY(' + (1 - w) * 18 + 'px)';
+    $('s1Meta').style.opacity = eOut(tw(t, 1.95, 2.6));
+    $('s1Cr').style.opacity = eOut(tw(t, 2.2, 2.9));
+  }
+
+  // measured css rects at 1440x900
+  const R = {
+    modes: [281, 512, 573, 35],
+    proj: [281, 555, 382, 35],
+    solar: [281, 598, 878, 26],
+    anchor: [634, 696, 385, 144],
+    telemetry: [26, 644, 322, 196],
+    tabs: [-2, 122, 580, 44],
+    metrics: [845, 249, 595, 196],
+    stageBar: [0, 122, 700, 48],
+    caption: [13, 642, 440, 194],
+  };
+
+  function cursor(el, t, path, clicks) {
+    // path: array of [time, x, y]; clicks: times when the ring pulses
+    let x = path[0][1], y = path[0][2];
+    for (let i = 1; i < path.length; i++) {
+      const [t0, x0, y0] = path[i - 1];
+      const [t1, x1, y1] = path[i];
+      if (t >= t0) { const k = eIO(tw(t, t0, t1)); x = lerp(x0, x1, k); y = lerp(y0, y1, k); }
+    }
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    let pulse = 0;
+    for (const c of clicks) {
+      const d = Math.abs(t - c);
+      if (d < 0.28) pulse = Math.max(pulse, 1 - d / 0.28);
+    }
+    el.style.transform = 'scale(' + (1 - 0.35 * pulse) + ')';
+    el.style.opacity = cl(tw(t, 0.4, 0.9)) * (1 - tw(t, 9.2, 10));
+  }
+
+  function s2(t) {
+    $('halo').style.opacity = 0.5 * eIO(tw(t, 0, 1.4)) * (1 - tw(t, 9.3, 10));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s2K').style.opacity = k; $('s2M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.1));
+    $('s2Mock').style.transform = 'translateY(' + (1 - enter) * 90 + 'px) scale(' + lerp(0.95, 1, enter) + ')';
+    $('s2Mock').style.opacity = cl(tw(t, 0, 0.45));
+    // wireframe while modes are highlighted, solar while the slider is
+    $('s2B').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 3.3, 4.0))) * 100) + '% 0 0)';
+    $('s2C').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 6.1, 6.8))) * 100) + '% 0 0)';
+    const seq = (a, b) => eOut(tw(t, a, a + 0.4)) * (1 - tw(t, b - 0.3, b));
+    hlBox($('s2H5'), R.telemetry, seq(0.9, 2.4));
+    hlBox($('s2H1'), R.modes, seq(2.6, 4.2));
+    hlBox($('s2H2'), R.proj, seq(4.4, 5.8));
+    hlBox($('s2H3'), R.solar, seq(6.0, 7.2));
+    hlBox($('s2H4'), R.anchor, seq(7.4, 9.0));
+    const cx = (r) => MOCK_X + (r[0] + r[2] / 2) * K;
+    const cy = (r) => MOCK_Y + CHROME + (r[1] + r[3] / 2) * K;
+    cursor($('s2Cur'), t, [
+      [0.7, cx(R.telemetry) + 160, cy(R.telemetry) - 40],
+      [1.2, cx(R.telemetry), cy(R.telemetry)],
+      [2.4, cx(R.telemetry), cy(R.telemetry)],
+      [3.0, cx(R.modes), cy(R.modes)],
+      [4.2, cx(R.modes), cy(R.modes)],
+      [4.8, cx(R.proj), cy(R.proj)],
+      [5.6, cx(R.proj), cy(R.proj)],
+      [6.2, cx(R.solar) + 120, cy(R.solar)],
+      [6.9, cx(R.solar) + 120, cy(R.solar)],
+      [7.6, cx(R.anchor), cy(R.anchor)],
+      [8.8, cx(R.anchor), cy(R.anchor)],
+    ], [1.2, 3.0, 4.8, 6.2, 7.6]);
+    const n = eOut(tw(t, 1.0, 1.6));
+    $('s2N').style.opacity = n; $('s2N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s3(t) {
+    $('halo').style.opacity = 0.4 * eIO(tw(t, 0, 1.2)) * (1 - tw(t, 8.3, 9));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s3K').style.opacity = k; $('s3M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.05));
+    $('s3Mock').style.transform = 'translateY(' + (1 - enter) * 60 + 'px)';
+    $('s3Mock').style.opacity = cl(tw(t, 0, 0.4));
+    const v = prog(t, [[1.2, 3.6, 0, 0.3], [4.6, 6.9, 0.3, 0.68], [7.4, 8.5, 0.68, 1]]);
+    $('s3Img').style.transform = 'translate3d(0,' + -Math.round(G.s3.max * v) + 'px,0)';
+    $('s3Fill').style.height = Math.round(760 * v) + 'px';
+    $('s3Prog').style.opacity = eOut(tw(t, 0.8, 1.3));
+    const n = eOut(tw(t, 0.9, 1.5));
+    $('s3Cap').style.opacity = n; $('s3Cap').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s4(t) {
+    $('halo').style.opacity = 0.34 * (1 - tw(t, 8.4, 9));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s4K').style.opacity = k; $('s4M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.05));
+    $('s4Mock').style.transform = 'translateX(' + (1 - enter) * -70 + 'px)';
+    $('s4Mock').style.opacity = cl(tw(t, 0, 0.4));
+    const idx = Math.min(3, Math.floor(tw(t, 0.9, 8.3) * 4));
+    ['s4b', 's4c', 's4d'].forEach((id, j) => {
+      const t0 = 1.9 + j * 1.9;
+      $(id).style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, t0, t0 + 0.6))) * 100) + '% 0 0)';
+      $(id).style.zIndex = String(2 + j);
+    });
+    const l = eOut(tw(t, 0.45, 1.1));
+    $('s4List').style.opacity = l;
+    $('s4List').style.transform = 'translateX(' + (1 - l) * 50 + 'px)';
+    $('s4List').querySelectorAll('.themeRow').forEach((r, i) => {
+      const on = i === idx;
+      r.querySelector('.nm').style.color = on ? '#f2efe9' : '#3f3f45';
+      r.querySelector('.sq').style.background = on ? ['#ff5a1f', '#f1efe9', '#b7382c', '#d9c7a8'][i] : '#2a2a2e';
+      r.querySelector('.ix').style.color = on ? '#ff5a1f' : '#45454a';
+    });
+    $('s4Bar').style.top = idx * 96 + 'px';
+    $('s4Bar').style.opacity = eIO(tw(t, 0.9, 1.4));
+    const n = eOut(tw(t, 1.3, 1.9));
+    $('s4N').style.opacity = n; $('s4N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+    const n2 = eOut(tw(t, 2.0, 2.6));
+    $('s4N2').style.opacity = n2; $('s4N2').style.transform = 'translateY(' + (1 - n2) * 20 + 'px)';
+  }
+
+  function s5(t) {
+    $('halo').style.opacity = 0.32 * (1 - tw(t, 7.4, 8));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s5K').style.opacity = k; $('s5M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.05));
+    $('s5Mock').style.transform = 'translateY(' + (1 - enter) * 60 + 'px) scale(' + lerp(0.975, 1, enter) + ')';
+    $('s5Mock').style.opacity = cl(tw(t, 0, 0.4));
+    $('s5b').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 3.4, 4.0))) * 100) + '% 0 0)';
+    hlBox($('s5H1'), R.tabs, eOut(tw(t, 0.9, 1.4)) * (1 - tw(t, 3.0, 3.4)));
+    hlBox($('s5H2'), R.metrics, eOut(tw(t, 4.4, 4.9)));
+    const cx = (r) => MOCK_X + (r[0] + r[2] / 2) * K;
+    const cy = (r) => MOCK_Y + CHROME + (r[1] + r[3] / 2) * K;
+    cursor($('s5Cur'), t, [
+      [0.8, cx(R.tabs) + 160, cy(R.tabs)],
+      [1.6, cx(R.tabs) - 200, cy(R.tabs)],
+      [3.0, cx(R.tabs) - 200, cy(R.tabs)],
+      [4.2, cx(R.metrics), cy(R.metrics)],
+      [6.8, cx(R.metrics), cy(R.metrics)],
+    ], [1.6, 4.2]);
+    const n = eOut(tw(t, 1.2, 1.8));
+    $('s5N').style.opacity = n; $('s5N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s6(t) {
+    $('halo').style.opacity = 0.34 * (1 - tw(t, 6.4, 7));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s6K').style.opacity = k; $('s6M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.05));
+    $('s6Mock').style.transform = 'translateY(' + (1 - enter) * 60 + 'px)';
+    $('s6Mock').style.opacity = cl(tw(t, 0, 0.4));
+    $('s6b').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 3.2, 3.9))) * 100) + '% 0 0)';
+    hlBox($('s6H1'), R.stageBar, eOut(tw(t, 0.8, 1.3)) * (1 - tw(t, 2.6, 3.0)));
+    hlBox($('s6H2'), R.caption, eOut(tw(t, 3.9, 4.4)));
+    const pulse = (el, x, y, phase) => {
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.opacity = eIO(tw(t, 1.1 + phase, 1.6 + phase));
+      const q = (t * 0.85 + phase) % 1;
+      const ring = el.querySelector('.ring');
+      ring.style.transform = 'scale(' + (1 + q * 2.4) + ')';
+      ring.style.opacity = String(0.9 * (1 - q));
+    };
+    pulse($('s6P1'), MOCK_X + 400 * K, MOCK_Y + CHROME + 520 * K, 0);
+    pulse($('s6P2'), MOCK_X + 1140 * K, MOCK_Y + CHROME + 360 * K, 0.35);
+    const n = eOut(tw(t, 1.3, 1.9));
+    $('s6N').style.opacity = n; $('s6N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s7(t) {
+    $('halo').style.opacity = 0.3 * (1 - tw(t, 7.3, 8));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s7K').style.opacity = k; $('s7M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.05));
+    $('s7Mock').style.transform = 'translateY(' + (1 - enter) * 60 + 'px)';
+    $('s7Mock').style.opacity = cl(tw(t, 0, 0.4));
+    const v = prog(t, [[1.1, 3.4, 0, 0.26], [4.2, 6.4, 0.26, 0.66], [6.8, 7.6, 0.66, 0.94]]);
+    $('s7Img').style.transform = 'translate3d(0,' + -Math.round(G.s7.max * v) + 'px,0)';
+    $('s7Fill').style.height = Math.round(760 * v) + 'px';
+    $('s7Prog').style.opacity = eOut(tw(t, 0.7, 1.2));
+    const n = eOut(tw(t, 0.8, 1.4));
+    $('s7Cap').style.opacity = n; $('s7Cap').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s8(t) {
+    $('halo').style.opacity = 0.3 * (1 - tw(t, 6.4, 7));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s8K').style.opacity = k; $('s8M').style.opacity = k;
+    const enter = eExpo(tw(t, 0, 1.0));
+    $('s8Mock').style.transform = 'translateX(' + (1 - enter) * -70 + 'px) scale(0.68)';
+    $('s8Mock').style.transformOrigin = '0 0';
+    $('s8Mock').style.opacity = cl(tw(t, 0, 0.45));
+    const p = eExpo(tw(t, 0.55, 1.55));
+    $('s8P').style.transform = 'translateY(' + (1 - p) * 120 + 'px) rotate(' + lerp(4, 0, p) + 'deg)';
+    $('s8P').style.opacity = cl(tw(t, 0.5, 1.0));
+    const p2 = eExpo(tw(t, 0.85, 1.85));
+    $('s8P2').style.transform = 'translateY(' + (1 - p2) * 110 + 'px) rotate(' + lerp(-11, -7, p2) + 'deg)';
+    $('s8P2').style.opacity = 0.95 * cl(tw(t, 0.8, 1.3));
+    const d = eOut(tw(t, 1.4, 2.1));
+    $('s8Dim').style.opacity = d;
+    const ln = $('s8Dim').querySelector('.ln');
+    ln.style.transform = 'scaleX(' + d + ')'; ln.style.transformOrigin = '0 50%';
+    $('s8Ticks').style.opacity = eOut(tw(t, 1.7, 2.4));
+    const n = eOut(tw(t, 2.1, 2.8));
+    $('s8N').style.opacity = n; $('s8N').style.transform = 'translateY(' + (1 - n) * 22 + 'px)';
+  }
+
+  function s9(t) {
+    $('halo').style.opacity = 0.22 * (1 - tw(t, 7.4, 8));
+    const k = eOut(tw(t, 0.1, 0.7));
+    $('s9K').style.opacity = k; $('s9M').style.opacity = k;
+    const cards = grid.children;
+    for (let i = 0; i < cards.length; i++) {
+      const col = i % 4, row = Math.floor(i / 4);
+      place(cards[i], 96 + col * 444, 230 + row * 330, 420, 300);
+      const q = eOut(tw(t, 0.35 + i * 0.08, 0.8 + i * 0.08));
+      cards[i].style.opacity = q;
+      cards[i].style.transform = 'translateY(' + (1 - q) * 40 + 'px)';
+    }
+    const n = eOut(tw(t, 1.5, 2.1));
+    $('s9N').style.opacity = n; $('s9N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s10(t) {
+    $('halo').style.opacity = 0.3 * (1 - tw(t, 3.5, 4));
+    $('s10Rule').style.width = Math.round(lerp(0, 176, eOut(tw(t, 0.1, 0.9)))) + 'px';
+    const k = eExpo(tw(t, 0.25, 1.3));
+    $('s10T').style.transform = 'translateY(' + (1 - k) * 60 + 'px)';
+    $('s10T').style.opacity = cl(tw(t, 0.2, 0.55));
+    const s = eOut(tw(t, 1.0, 1.7));
+    $('s10S').style.opacity = s;
+    const m = eOut(tw(t, 1.35, 2.0));
+    $('s10M').style.opacity = m;
+    const c = eOut(tw(t, 1.55, 2.2));
+    $('s10C').style.opacity = c; $('s10C').style.transform = 'translateY(' + (1 - c) * 18 + 'px)';
+    const w = eOut(tw(t, 1.75, 2.4));
+    $('s10W').style.opacity = w; $('s10W').style.transform = 'translateY(' + (1 - w) * 20 + 'px)';
+  }
+
+  // scroll progress helper
+  function prog(t, segs) {
+    let v = segs[0][2];
+    for (const [a, b, f0, f1] of segs) if (t >= a) v = lerp(f0, f1, eIO(tw(t, a, b)));
+    return v;
+  }
+
+  window.TOTAL = TOTAL;
+  window.renderFrame = function (t) {
+    $('halo').style.opacity = 0;
+    for (const sc of scenes) {
+      const el = $(sc.id);
+      const local = t - sc.start;
+      const vis = local > -0.55 && local < sc.dur + 0.55;
+      if (!vis) { el.style.display = 'none'; continue; }
+      el.style.display = 'block';
+      el.style.opacity = Math.min(cl((local + 0.05) / 0.5), cl((sc.dur - local + 0.05) / 0.5));
+      sc.render(local);
+    }
+  };
+
+  window.renderFrame(0);
+  window.READY = Promise.all([
+    document.fonts.ready,
+    ...Array.from(document.images).map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))),
+  ]).then(() => { layout(); window.renderFrame(0); return true; });
+})();
+</script>
+</body>
+</html>
+
+
+

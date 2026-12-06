@@ -1,0 +1,778 @@
+/* Swiss printed sequence is the base layout. */
+:global([data-theme='industrial']) .page {
+  display: none;
+}
+
+.page {
+  padding: clamp(28px, 4.8vw, 64px) var(--pad) 70px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px 40px;
+  align-items: end;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.kicker {
+  grid-column: 1 / -1;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5.4vw, 76px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.intro {
+  max-width: 56ch;
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.headMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+.log {
+  margin-top: 0;
+}
+
+.entry {
+  border-bottom: 1px solid var(--line);
+}
+
+.entryHeading {
+  margin: 0;
+}
+
+.entryHead {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--sans);
+  text-align: left;
+}
+
+.entryNum {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.entryRoman {
+  display: none;
+}
+
+.entryTitle {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.entryTime {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.entryBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 54px);
+  padding: 10px 0 34px;
+}
+
+.plate {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.plateFrame {
+  position: relative;
+  display: block;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 8px;
+}
+
+.plateFrame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+}
+
+.plate figcaption {
+  order: -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.plate figcaption span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.plateStamp {
+  display: none;
+}
+
+.notes {
+  min-width: 0;
+}
+
+.notesSub {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.notes p:not(.notesSub) {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.notesSecondary {
+  font-size: 11.5px !important;
+  color: var(--muted) !important;
+}
+
+.notesSpecs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 20px 0;
+  padding: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.notesSpecs > div {
+  padding: 8px 10px;
+  background: var(--surface);
+}
+
+.notesSpecs dt {
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notesSpecs dd {
+  margin: 3px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.beacons {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.beacons > div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.beacons span {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.beacons p {
+  margin-top: 3px;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stepNav {
+  display: none;
+}
+
+/* ===================== BUNKER FIELD LOG ===================== */
+:global([data-theme='bunker']) .page {
+  padding: 0 0 50px;
+}
+
+:global([data-theme='bunker']) .head {
+  display: block;
+  padding: 26px var(--pad) 22px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+:global([data-theme='bunker']) .kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 2px 7px;
+  background: var(--stamp);
+  color: var(--stamp-ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  transform: rotate(-1deg);
+}
+
+:global([data-theme='bunker']) .title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4.6vw, 54px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+}
+
+:global([data-theme='bunker']) .intro {
+  max-width: 72ch;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+:global([data-theme='bunker']) .headMeta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+
+:global([data-theme='bunker']) .log {
+  padding: 20px var(--pad) 0;
+}
+
+:global([data-theme='bunker']) .entry {
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .entryHead {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 10px 6px;
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .entryHead:hover {
+  background: var(--surface-2);
+}
+
+:global([data-theme='bunker']) .entryActive .entryHead {
+  background: var(--surface);
+  border-left: 2px solid var(--stamp);
+}
+
+:global([data-theme='bunker']) .entryNum {
+  color: var(--stamp);
+  font-weight: 700;
+}
+
+:global([data-theme='bunker']) .entryTitle {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme='bunker']) .entryTime {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--khaki);
+}
+
+:global([data-theme='bunker']) .entryBody {
+  padding: 14px 6px 28px;
+}
+
+:global([data-theme='bunker']) .entry:not(.entryActive) .entryBody {
+  display: none;
+}
+
+:global([data-theme='bunker']) .plateFrame {
+  border: 1px solid var(--line-strong);
+  padding: 6px;
+  background: var(--viewport-bg);
+}
+
+:global([data-theme='bunker']) .plateFrame img {
+  filter: grayscale(1) contrast(1.24) brightness(0.78) sepia(0.25);
+}
+
+:global([data-theme='bunker']) .plateStamp {
+  display: block;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 2px 7px;
+  border: 2px solid var(--stamp);
+  color: var(--stamp);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+:global([data-theme='bunker']) .plate figcaption {
+  border-bottom: 1px dashed var(--line-strong);
+  font-family: var(--mono);
+  color: var(--khaki);
+}
+
+:global([data-theme='bunker']) .notesSub {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--khaki);
+}
+
+:global([data-theme='bunker']) .notes p:not(.notesSub),
+:global([data-theme='bunker']) .notesSpecs dt,
+:global([data-theme='bunker']) .notesSpecs dd,
+:global([data-theme='bunker']) .beacons span,
+:global([data-theme='bunker']) .beacons p {
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .notes p:not(.notesSub) {
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+:global([data-theme='bunker']) .notesSpecs {
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+:global([data-theme='bunker']) .notesSpecs > div {
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+}
+
+:global([data-theme='bunker']) .beacons {
+  border-top: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .beacons > div {
+  border-bottom: 1px dotted var(--line-strong);
+}
+
+:global([data-theme='bunker']) .stepNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px var(--pad) 0;
+}
+
+:global([data-theme='bunker']) .stepNav > button {
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:global([data-theme='bunker']) .stepNav > button:hover {
+  background: var(--surface-3);
+  color: var(--text-strong);
+}
+
+:global([data-theme='bunker']) .dots {
+  display: none;
+}
+
+/* ===================== MEGALITH RITE SEQUENCE ===================== */
+:global([data-theme='megalith']) .page {
+  padding: clamp(34px, 5vw, 66px) var(--pad) 60px;
+  background: var(--bg);
+}
+
+:global([data-theme='megalith']) .head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .kicker {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+}
+
+:global([data-theme='megalith']) .title {
+  max-width: 22ch;
+  margin-top: 12px;
+  font-family: var(--display);
+  font-size: clamp(32px, 4.8vw, 62px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--text-strong);
+}
+
+:global([data-theme='megalith']) .intro {
+  max-width: 56ch;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .headMeta {
+  flex-direction: row;
+  gap: 26px;
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+:global([data-theme='megalith']) .log {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+:global([data-theme='megalith']) .entry {
+  border-bottom: 0;
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .entry:not(.entryActive) {
+  display: none;
+}
+
+:global([data-theme='megalith']) .entryHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 30px 0 12px;
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .entryNum {
+  display: none;
+}
+
+:global([data-theme='megalith']) .entryRoman {
+  display: block;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--accent-soft);
+}
+
+:global([data-theme='megalith']) .entryTitle {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--text-strong);
+}
+
+:global([data-theme='megalith']) .entryTime {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: var(--dim);
+}
+
+:global([data-theme='megalith']) .entryBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 0 20px;
+}
+
+:global([data-theme='megalith']) .plate {
+  width: 100%;
+}
+
+:global([data-theme='megalith']) .plateFrame {
+  border: 1px solid var(--line-strong);
+  padding: clamp(8px, 1.4vw, 16px);
+  background: var(--surface);
+}
+
+:global([data-theme='megalith']) .plateFrame img {
+  filter: sepia(0.3) saturate(0.65) contrast(1.05) brightness(0.85);
+}
+
+:global([data-theme='megalith']) .plate figcaption {
+  order: 2;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 9px 0 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-variant: small-caps;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .plate figcaption span:last-child {
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .plateStamp {
+  display: none;
+}
+
+:global([data-theme='megalith']) .notes {
+  max-width: 900px;
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .notesSub {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--accent-soft);
+}
+
+:global([data-theme='megalith']) .notes p:not(.notesSub) {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .notesSecondary {
+  font-size: 14px !important;
+}
+
+:global([data-theme='megalith']) .notesSpecs {
+  gap: 0 34px;
+  margin: 24px 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .notesSpecs > div {
+  padding: 9px 0;
+  background: none;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+:global([data-theme='megalith']) .notesSpecs dt {
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+}
+
+:global([data-theme='megalith']) .notesSpecs dd {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .beacons {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .beacons > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+:global([data-theme='megalith']) .beacons span {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .beacons p {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:global([data-theme='megalith']) .stepNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .stepNav > button {
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+:global([data-theme='megalith']) .stepNav > button:hover {
+  color: var(--accent-soft);
+  border-bottom-color: var(--accent-soft);
+}
+
+:global([data-theme='megalith']) .dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:global([data-theme='megalith']) .dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+}
+
+:global([data-theme='megalith']) .dotActive,
+:global([data-theme='megalith']) .dot[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .headMeta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .entryBody {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  :global([data-theme='bunker']) .entryHead {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  :global([data-theme='bunker']) .entryTime {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+
+  :global([data-theme='bunker']) .entryBody {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global([data-theme='megalith']) .headMeta {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}

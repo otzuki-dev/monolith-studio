@@ -1,0 +1,1581 @@
+.page {
+  background: var(--bg-2);
+}
+
+.pageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px var(--pad);
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.pageBarLeft,
+.pageBarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pageBarTag {
+  padding: 3px 7px;
+  background: var(--surface-3);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 34px var(--pad) 36px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin: 12px 0 16px;
+  font-family: var(--display);
+  font-size: clamp(40px, 5.2vw, 74px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.introMain,
+.inquiryIntro {
+  min-width: 0;
+}
+
+.statement {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.65vw, 23px);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.005em;
+  color: var(--text-strong);
+  max-width: 62ch;
+}
+
+.statementSub {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.introSide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 186px;
+  padding: 13px;
+  overflow: hidden;
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(to right, var(--grid-a) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-a) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--line);
+}
+
+.brandGlyph {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: 170px;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--grid-b);
+  pointer-events: none;
+}
+
+.brandPanelMeta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.brandPanelMeta i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  flex: none;
+}
+
+.brandPanelFoot {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--diagram-line-2);
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.h2 {
+  font-family: var(--display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.disciplines {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.disciplineList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.disciplineList li {
+  display: grid;
+  grid-template-columns: 58px minmax(160px, 230px) minmax(0, 1fr) 24px;
+  align-items: baseline;
+  gap: 18px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line-faint);
+  transition: background-color 70ms linear;
+}
+
+.disciplineList li:hover {
+  background: var(--line-faint);
+}
+
+.disciplineCode {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.disciplineName {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.disciplineText {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.disciplineMark {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-align: right;
+}
+
+.process {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 14px 13px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.stepNumber {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stepName {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.steps p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stepOutput {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.records {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.awards {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.press {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface);
+}
+
+.awardList,
+.pressList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.awardList li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.awardYear {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.awardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.awardBody b {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.awardBody span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.awardResult {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pressList li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-areas:
+    'year outlet'
+    'year title';
+  column-gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.pressYear {
+  grid-area: year;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.pressOutlet {
+  grid-area: outlet;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.pressTitle {
+  grid-area: title;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.team {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-sunken);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--accent-soft);
+}
+
+.person > div {
+  min-width: 0;
+}
+
+.personName {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.personRole {
+  margin-top: 3px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.personSince {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.offices {
+  padding: 26px var(--pad) 30px;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--line);
+}
+
+.officeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.officeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.officeCity {
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.officeAddress {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.officeMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 4px 0 0;
+  background: var(--line-faint);
+}
+
+.officeMeta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 7px;
+  background: var(--surface-2);
+}
+
+.officeMeta dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.officeMeta dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text);
+  text-align: right;
+}
+
+.officeMeta a:hover {
+  color: var(--accent-soft);
+}
+
+.inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 34px;
+  padding: 32px var(--pad) 38px;
+  background: var(--surface-sunken);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.inquiryTitle {
+  margin: 10px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  max-width: 20ch;
+}
+
+.inquiryText {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.contactList > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.contactList dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contactList dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text);
+  text-align: right;
+}
+
+.contactList a {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+
+.contactList a:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.inquiryList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inquiryList li {
+  position: relative;
+  padding-left: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--dim);
+}
+
+.inquiryList li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .introSide {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .brandPanel {
+    min-height: 100%;
+  }
+
+  .teamGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .records {
+    grid-template-columns: 1fr;
+  }
+
+  .awards {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inquiry {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .inquiryTitle {
+    max-width: 32ch;
+  }
+}
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .officeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .disciplineList li {
+    grid-template-columns: 46px minmax(0, 1fr) 20px;
+    gap: 10px;
+  }
+
+  .disciplineText {
+    grid-column: 2 / 3;
+    font-size: 11px;
+  }
+
+  .disciplineMark {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding: 22px 14px 24px;
+  }
+
+  .title {
+    font-size: clamp(34px, 11vw, 48px);
+  }
+
+  .statement {
+    font-size: 16px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .introSide {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    min-height: 132px;
+  }
+
+  .brandGlyph {
+    font-size: 150px;
+    top: -12px;
+  }
+
+  .facts dd {
+    font-size: 18px;
+  }
+
+  .disciplines,
+  .process,
+  .team,
+  .offices,
+  .inquiry {
+    padding: 20px 14px 24px;
+  }
+
+  .awards,
+  .press {
+    padding: 20px 14px 24px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .awardList li {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .awardResult {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .inquiryTitle {
+    font-size: 26px;
+  }
+
+  .inquiryList {
+    grid-template-columns: 1fr;
+  }
+
+  .contactList > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contactList dd {
+    text-align: left;
+  }
+
+  .pageBarRight {
+    display: none;
+  }
+}
+
+/* ===================== SWISS PRACTICE INDEX ===================== */
+:global([data-theme='swiss']) .page {
+  background: var(--bg);
+}
+
+:global([data-theme='swiss']) .pageBar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--sans);
+}
+
+:global([data-theme='swiss']) .pageBarTag {
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+:global([data-theme='swiss']) .intro {
+  grid-template-columns: minmax(0, 1.4fr) 320px;
+  gap: 44px;
+  padding: clamp(34px, 5vw, 64px) var(--pad);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .title {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5.8vw, 82px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+:global([data-theme='swiss']) .statement {
+  max-width: 54ch;
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+:global([data-theme='swiss']) .statementSub {
+  font-family: var(--sans);
+  color: var(--muted);
+}
+
+:global([data-theme='swiss']) .facts {
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .facts > div {
+  padding: 9px 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme='swiss']) .brandPanel {
+  display: none;
+}
+
+:global([data-theme='swiss']) .sectionHead {
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 8px;
+}
+
+:global([data-theme='swiss']) .h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+:global([data-theme='swiss']) .disciplines,
+:global([data-theme='swiss']) .process,
+:global([data-theme='swiss']) .team,
+:global([data-theme='swiss']) .offices,
+:global([data-theme='swiss']) .records {
+  padding: 40px var(--pad);
+  background: var(--bg);
+}
+
+:global([data-theme='swiss']) .disciplineList li {
+  display: grid;
+  grid-template-columns: 54px 250px minmax(0, 1fr) 20px;
+  gap: 20px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme='swiss']) .disciplineCode {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+:global([data-theme='swiss']) .disciplineName {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+:global([data-theme='swiss']) .disciplineText {
+  font-family: var(--sans);
+  color: var(--muted);
+}
+
+:global([data-theme='swiss']) .disciplineMark {
+  color: var(--accent);
+}
+
+:global([data-theme='swiss']) .steps {
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .steps li {
+  padding: 20px 24px 24px 0;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+
+:global([data-theme='swiss']) .steps li:last-child {
+  border-right: 0;
+}
+
+:global([data-theme='swiss']) .stepName {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+:global([data-theme='swiss']) .stepOutput {
+  font-family: var(--sans);
+  color: var(--accent);
+}
+
+:global([data-theme='swiss']) .records {
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+}
+
+:global([data-theme='swiss']) .awardList li,
+:global([data-theme='swiss']) .pressList li {
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme='swiss']) .teamGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 30px;
+}
+
+:global([data-theme='swiss']) .person {
+  padding: 16px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .monogram {
+  background: none;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+:global([data-theme='swiss']) .personName {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+:global([data-theme='swiss']) .officeGrid {
+  gap: 30px;
+}
+
+:global([data-theme='swiss']) .office {
+  padding: 16px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .officeTop svg {
+  display: none;
+}
+
+:global([data-theme='swiss']) .officeCity {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+:global([data-theme='swiss']) .inquiry {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  gap: 50px;
+  padding: 48px var(--pad);
+  background: var(--bg);
+  border-top: 1px solid var(--line-strong);
+}
+
+:global([data-theme='swiss']) .inquiryTitle {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+:global([data-theme='swiss']) .contactList {
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme='swiss']) .contactList > div {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ===================== BUNKER PRACTICE FILE ===================== */
+:global([data-theme='bunker']) .page {
+  background: var(--bg);
+}
+
+:global([data-theme='bunker']) .pageBar {
+  background: var(--bar-bg);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .pageBarTag {
+  background: none;
+  color: var(--khaki);
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .intro {
+  grid-template-columns: 1fr;
+  gap: 22px;
+  padding: 26px var(--pad);
+  background: var(--surface);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+:global([data-theme='bunker']) .title {
+  font-family: var(--display);
+  font-size: clamp(30px, 4.6vw, 56px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+}
+
+:global([data-theme='bunker']) .statement,
+:global([data-theme='bunker']) .statementSub {
+  max-width: 70ch;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--text-soft);
+}
+
+:global([data-theme='bunker']) .statementSub {
+  color: var(--muted);
+}
+
+:global([data-theme='bunker']) .facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:global([data-theme='bunker']) .facts > div {
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .brandPanel {
+  display: none;
+}
+
+:global([data-theme='bunker']) .disciplines,
+:global([data-theme='bunker']) .process,
+:global([data-theme='bunker']) .team,
+:global([data-theme='bunker']) .offices,
+:global([data-theme='bunker']) .records {
+  padding: 28px var(--pad);
+  background: none;
+}
+
+:global([data-theme='bunker']) .sectionHead {
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .h2,
+:global([data-theme='bunker']) .inquiryTitle {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+:global([data-theme='bunker']) .disciplineList li {
+  display: grid;
+  grid-template-columns: 70px 210px minmax(0, 1fr) 16px;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--line-strong);
+}
+
+:global([data-theme='bunker']) .disciplineCode,
+:global([data-theme='bunker']) .disciplineText,
+:global([data-theme='bunker']) .disciplineName {
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .disciplineName {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--khaki);
+}
+
+:global([data-theme='bunker']) .disciplineText {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+:global([data-theme='bunker']) .steps {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+:global([data-theme='bunker']) .steps li {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .stepName {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+:global([data-theme='bunker']) .steps p,
+:global([data-theme='bunker']) .stepOutput {
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+:global([data-theme='bunker']) .records {
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+:global([data-theme='bunker']) .awardList li,
+:global([data-theme='bunker']) .pressList li {
+  border-bottom: 1px dotted var(--line-strong);
+}
+
+:global([data-theme='bunker']) .teamGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+:global([data-theme='bunker']) .person {
+  padding: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .monogram {
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .personName,
+:global([data-theme='bunker']) .personRole,
+:global([data-theme='bunker']) .personSince,
+:global([data-theme='bunker']) .officeCity,
+:global([data-theme='bunker']) .officeAddress,
+:global([data-theme='bunker']) .officeMeta dt,
+:global([data-theme='bunker']) .officeMeta dd {
+  font-family: var(--mono);
+}
+
+:global([data-theme='bunker']) .officeGrid {
+  gap: 10px;
+}
+
+:global([data-theme='bunker']) .office {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+}
+
+:global([data-theme='bunker']) .officeTop svg {
+  display: none;
+}
+
+:global([data-theme='bunker']) .inquiry {
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  padding: 30px var(--pad);
+  background: var(--bg);
+  border-top: 2px solid var(--line-strong);
+}
+
+:global([data-theme='bunker']) .inquiryText,
+:global([data-theme='bunker']) .contactList dt,
+:global([data-theme='bunker']) .contactList dd,
+:global([data-theme='bunker']) .inquiryList li {
+  font-family: var(--mono);
+}
+
+/* ===================== MEGALITH PRACTICE RITE ===================== */
+:global([data-theme='megalith']) .page {
+  background: var(--bg);
+}
+
+:global([data-theme='megalith']) .pageBar {
+  justify-content: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+}
+
+:global([data-theme='megalith']) .pageBarRight {
+  display: none;
+}
+
+:global([data-theme='megalith']) .pageBarTag {
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+:global([data-theme='megalith']) .intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: clamp(34px, 5vw, 64px) var(--pad) 34px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .introMain {
+  max-width: 900px;
+}
+
+:global([data-theme='megalith']) .title {
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 66px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+:global([data-theme='megalith']) .statement {
+  max-width: 58ch;
+  margin: 18px auto 0;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .statementSub {
+  max-width: 64ch;
+  margin: 14px auto 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+:global([data-theme='megalith']) .introSide {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 26px;
+}
+
+:global([data-theme='megalith']) .facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .facts > div {
+  padding: 10px;
+  background: none;
+  border-left: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .facts > div:nth-child(3n + 1) {
+  border-left: 0;
+}
+
+:global([data-theme='megalith']) .brandPanel {
+  display: none;
+}
+
+:global([data-theme='megalith']) .disciplines,
+:global([data-theme='megalith']) .process,
+:global([data-theme='megalith']) .team,
+:global([data-theme='megalith']) .offices,
+:global([data-theme='megalith']) .records {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px var(--pad);
+  background: none;
+}
+
+:global([data-theme='megalith']) .sectionHead {
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .h2,
+:global([data-theme='megalith']) .inquiryTitle {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+:global([data-theme='megalith']) .disciplineList li {
+  display: grid;
+  grid-template-columns: 60px 240px minmax(0, 1fr) 16px;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .disciplineCode {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+}
+
+:global([data-theme='megalith']) .disciplineName {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+:global([data-theme='megalith']) .disciplineText {
+  font-family: var(--sans);
+  color: var(--muted);
+}
+
+:global([data-theme='megalith']) .disciplineMark {
+  color: var(--accent-soft);
+}
+
+:global([data-theme='megalith']) .steps {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .steps li {
+  padding: 18px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .stepName {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-variant: small-caps;
+  font-weight: 500;
+}
+
+:global([data-theme='megalith']) .stepOutput {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--accent-soft);
+}
+
+:global([data-theme='megalith']) .records {
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+:global([data-theme='megalith']) .awardList li,
+:global([data-theme='megalith']) .pressList li {
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .teamGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 30px;
+}
+
+:global([data-theme='megalith']) .person {
+  padding: 16px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .person > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:global([data-theme='megalith']) .monogram {
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--serif);
+}
+
+:global([data-theme='megalith']) .personName {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-variant: small-caps;
+  font-weight: 500;
+}
+
+:global([data-theme='megalith']) .officeGrid {
+  gap: 30px;
+}
+
+:global([data-theme='megalith']) .office {
+  padding: 16px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+:global([data-theme='megalith']) .officeTop svg {
+  display: none;
+}
+
+:global([data-theme='megalith']) .officeCity {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-variant: small-caps;
+  font-weight: 500;
+}
+
+:global([data-theme='megalith']) .officeAddress,
+:global([data-theme='megalith']) .officeMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:global([data-theme='megalith']) .inquiry {
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  padding: 44px var(--pad);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme='megalith']) .inquiryTitle {
+  margin: 12px 0 14px;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+:global([data-theme='megalith']) .inquiryText {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+:global([data-theme='megalith']) .contactList {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  :global([data-theme='swiss']) .intro,
+  :global([data-theme='bunker']) .intro,
+  :global([data-theme='megalith']) .intro {
+    display: block;
+  }
+
+  :global([data-theme='swiss']) .disciplineList li,
+  :global([data-theme='bunker']) .disciplineList li,
+  :global([data-theme='megalith']) .disciplineList li {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  :global([data-theme='swiss']) .disciplineText,
+  :global([data-theme='bunker']) .disciplineText,
+  :global([data-theme='megalith']) .disciplineText {
+    grid-column: 2;
+  }
+
+  :global([data-theme='swiss']) .disciplineMark,
+  :global([data-theme='bunker']) .disciplineMark,
+  :global([data-theme='megalith']) .disciplineMark {
+    display: none;
+  }
+
+  :global([data-theme='swiss']) .records,
+  :global([data-theme='bunker']) .records,
+  :global([data-theme='megalith']) .records,
+  :global([data-theme='swiss']) .teamGrid,
+  :global([data-theme='bunker']) .teamGrid,
+  :global([data-theme='megalith']) .teamGrid,
+  :global([data-theme='swiss']) .officeGrid,
+  :global([data-theme='bunker']) .officeGrid,
+  :global([data-theme='megalith']) .officeGrid,
+  :global([data-theme='swiss']) .inquiry,
+  :global([data-theme='bunker']) .inquiry,
+  :global([data-theme='megalith']) .inquiry {
+    grid-template-columns: 1fr;
+  }
+
+  :global([data-theme='bunker']) .steps,
+  :global([data-theme='megalith']) .steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MONOLITH — reel v3</title>
+<style>
+  @font-face { font-family: 'Instrument'; src: url('fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Grotesk'; src: url('fonts/space-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+  @font-face { font-family: 'GMon'; src: url('fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  :root { --acc: #ff5a1f; --ink: #f2efe9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0c; }
+  body { font-family: 'Grotesk', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0c; }
+  .bg { position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%); }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, transparent 34%, rgba(0,0,0,.66) 100%); }
+  .halo { position: absolute; border-radius: 999px; filter: blur(110px); background: radial-gradient(circle, rgba(255,90,31,.5), rgba(255,90,31,0) 70%); opacity: 0; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .kicker { position: absolute; font-family: 'GMon'; font-size: 17px; letter-spacing: .3em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
+  .meta { position: absolute; font-family: 'GMon'; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: #6f6f76; white-space: nowrap; }
+  .h1 { font-family: 'Instrument'; font-weight: 400; line-height: .92; letter-spacing: .01em; }
+
+  .phone { position: absolute; border-radius: 54px; background: #101012; border: 12px solid #1c1c1f; box-shadow: 0 70px 160px rgba(0,0,0,.85), inset 0 0 0 2px rgba(255,255,255,.08); overflow: hidden; }
+  .phoneInner { position: absolute; inset: 0; overflow: hidden; border-radius: 42px; background: #0b0b0c; }
+  .phoneInner > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .pageImg { position: absolute; top: 0; left: 0; width: 100%; height: auto !important; object-fit: unset !important; }
+  .pinHeader { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; z-index: 4; box-shadow: 0 1px 0 rgba(0,0,0,.5), 0 14px 26px rgba(0,0,0,.35); }
+  .pinHeader img { position: absolute; top: 0; left: 0; width: 100%; height: auto; display: block; }
+
+  .note { position: absolute; display: flex; align-items: center; gap: 14px; opacity: 0; }
+  .note .dot { width: 9px; height: 9px; background: var(--acc); flex: none; }
+  .note .tx { font-family: 'GMon'; font-size: 19px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+  .note .tx small { display: block; color: #77777e; font-size: 16px; letter-spacing: .14em; margin-top: 6px; }
+
+  .swatchRow { position: absolute; display: flex; gap: 16px; }
+  .sw { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.35); }
+  .sw1 { background: #ff5a1f; } .sw2 { background: #f1efe9; } .sw3 { background: #b7382c; } .sw4 { background: #d9c7a8; }
+
+  .tRow { position: absolute; left: 0; width: 100%; display: flex; align-items: center; gap: 18px; height: 96px; }
+  .tRow .ix { font-family: 'GMon'; font-size: 15px; letter-spacing: .2em; color: #45454a; width: 30px; }
+  .tRow .sq { width: 12px; height: 12px; background: #2a2a2e; }
+  .tRow .nm { font-family: 'Instrument'; font-size: 62px; line-height: 1; color: #3f3f45; }
+
+  .fRow { position: absolute; left: 0; width: 100%; display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 14px; }
+  .fRow .fn { font-family: 'GMon'; font-size: 13px; letter-spacing: .22em; color: var(--acc); width: 38px; flex: none; }
+  .fRow .ft { font-family: 'Grotesk'; font-weight: 500; font-size: 33px; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+  .fRow .fd { font-family: 'GMon'; font-size: 14px; letter-spacing: .12em; color: #8b8b92; text-transform: uppercase; margin-left: auto; text-align: right; }
+
+  .rule { position: absolute; height: 5px; background: var(--acc); }
+
+  .mock { position: absolute; background: #111113; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; box-shadow: 0 50px 140px rgba(0,0,0,.8); overflow: hidden; }
+  .mockBar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #17171a; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .mockBar i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #3a3a3e; }
+  .mockBar i:nth-child(1) { background: #4a2a22; }
+  .mockBar i:nth-child(2) { background: #453a22; }
+  .mockBar i:nth-child(3) { background: #22392c; }
+  .mockUrl { margin-left: 12px; font-family: 'GMon'; font-size: 11px; letter-spacing: .12em; color: #8a8a90; background: #101012; border: 1px solid rgba(255,255,255,.07); border-radius: 5px; padding: 3px 12px; }
+  .mockBody { position: relative; overflow: hidden; background: #0b0b0c; }
+  .mockBody img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+  .hl { position: absolute; border: 1px solid rgba(255,90,31,.55); opacity: 0; }
+  .hl i { position: absolute; width: 9px; height: 9px; border: 2px solid var(--acc); }
+  .hl i:nth-child(1) { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+  .hl i:nth-child(2) { right: -2px; top: -2px; border-left: 0; border-bottom: 0; }
+  .hl i:nth-child(3) { left: -2px; bottom: -2px; border-right: 0; border-top: 0; }
+  .hl i:nth-child(4) { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+  .hl .tag { position: absolute; left: 0; top: -22px; font-family: 'GMon'; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); white-space: nowrap; background: rgba(11,11,12,.85); padding: 2px 6px; border: 1px solid rgba(255,90,31,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+  <div class="halo" id="halo" style="left:140px;top:400px;width:800px;height:1100px"></div>
+  <div class="vignette"></div>
+
+  <section class="scene" id="s1">
+    <div class="rule" id="r1" style="left:64px;top:700px;width:0"></div>
+    <div class="kicker" id="k1" style="left:64px;top:744px">+ Monolith / MMXXVI</div>
+    <div id="m1" style="position:absolute;left:56px;top:790px;width:980px;height:240px;overflow:hidden">
+      <div class="h1" id="t1" style="font-size:176px">MONOLITH</div>
+    </div>
+    <div id="s1s" style="position:absolute;left:64px;top:1070px;font-family:'GMon';font-size:19px;letter-spacing:.34em;text-transform:uppercase;color:#c9c9c9">Spatial &amp; Architectural Practice</div>
+    <div class="swatchRow" id="s1w" style="left:64px;top:1150px">
+      <span class="sw sw1"></span><span class="sw sw2"></span><span class="sw sw3"></span><span class="sw sw4"></span>
+    </div>
+    <div id="s1c" style="position:absolute;left:64px;top:1300px;font-family:'GMon';font-size:16px;letter-spacing:.26em;text-transform:uppercase;color:#c9c9c9">Design &amp; code — <b style="color:#ff5a1f;font-weight:500">OTZUKI</b></div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2k" style="left:64px;top:96px">02 / Phone viewport</div>
+    <div class="h1" id="s2t" style="position:absolute;left:56px;top:140px;font-size:74px">Interactive<br>viewport</div>
+    <div class="phone" id="s2p"><div class="phoneInner"><img id="s2img" src="shots/home-mobile.png" alt=""></div></div>
+    <div class="note" id="s2n" style="left:64px;top:1740px">
+      <span class="dot"></span><span class="tx">Four modes, four projections<small>Solar study and camera anchors</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="sd">
+    <div class="kicker" id="sdk" style="left:64px;top:96px">01 / Desktop viewport</div>
+    <div class="h1" id="sdt" style="position:absolute;left:56px;top:140px;font-size:74px">The same page,<br>larger</div>
+    <div class="mock" id="sdm">
+      <div class="mockBar"><i></i><i></i><i></i><span class="mockUrl">monolith.studio</span></div>
+      <div class="mockBody" id="sdb">
+        <img id="sda" src="shots/home-shaded.png" alt="">
+        <img id="sdc" src="shots/home-wireframe.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div class="hl" id="sdh"><i></i><i></i><i></i><i></i><span class="tag">View modes</span></div>
+    <div id="sdmodes" style="position:absolute;left:64px;top:1500px;width:952px;display:flex;gap:10px;opacity:0"></div>
+    <div class="note" id="sdn" style="left:64px;top:1390px">
+      <span class="dot"></span><span class="tx">Shaded → wireframe<small>Modes, projections, solar study</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3k" style="left:64px;top:96px">03 / Archive / scroll</div>
+    <div class="h1" id="s3t" style="position:absolute;left:56px;top:140px;font-size:74px">Index &amp;<br>dossier</div>
+    <div class="phone" id="s3p">
+      <div class="phoneInner" id="s3b">
+        <img class="pageImg" id="s3img" src="shots/archive-mobile-full.png" alt="">
+        <div class="pinHeader" id="s3pin" style="height:86px"><img src="shots/archive-mobile-full.png" alt=""></div>
+      </div>
+    </div>
+    <div class="note" id="s3n" style="left:64px;top:1720px">
+      <span class="dot"></span><span class="tx">Real scroll, pinned header<small>Index rows expand in place</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker" id="s4k" style="left:64px;top:96px">04 / Four themes</div>
+    <div class="h1" id="s4t" style="position:absolute;left:56px;top:140px;font-size:74px">One site,<br>four anatomies</div>
+    <div class="phone" id="s4p">
+      <div class="phoneInner">
+        <img id="s4a" src="shots/home-mobile.png" alt="">
+        <img id="s4b" src="shots/archive-swiss.png" alt="" style="clip-path:inset(0 100% 0 0)">
+        <img id="s4c" src="shots/home-mobile-bunker.png" alt="" style="clip-path:inset(0 100% 0 0)">
+        <img id="s4d" src="shots/home-megalith-mobile.png" alt="" style="clip-path:inset(0 100% 0 0)">
+      </div>
+    </div>
+    <div id="s4list" style="position:absolute;left:650px;top:560px;width:380px;height:400px;opacity:0">
+      <div class="tRow" style="top:0"><span class="ix">A</span><span class="sq"></span><span class="nm">Industrial</span></div>
+      <div class="tRow" style="top:104px"><span class="ix">B</span><span class="sq"></span><span class="nm">Swiss</span></div>
+      <div class="tRow" style="top:208px"><span class="ix">C</span><span class="sq"></span><span class="nm">Bunker</span></div>
+      <div class="tRow" style="top:312px"><span class="ix">D</span><span class="sq"></span><span class="nm">Megalith</span></div>
+    </div>
+    <div class="note" id="s4n" style="left:64px;top:1720px">
+      <span class="dot"></span><span class="tx">Light / dark anatomies<small>Type, grid and tone per theme</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="kicker" id="s5k" style="left:64px;top:96px">05 / Build</div>
+    <div class="h1" id="s5t" style="position:absolute;left:56px;top:140px;font-size:74px">Under the hood</div>
+    <div id="s5g"></div>
+    <div class="note" id="s5n" style="left:64px;top:1500px">
+      <span class="dot"></span><span class="tx">One data source<small>Every view built from the same file</small></span>
+    </div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="rule" id="s6r" style="left:64px;top:730px;width:0"></div>
+    <div class="h1" id="s6t" style="position:absolute;left:56px;top:770px;width:1000px;font-size:104px;line-height:.98">MONOLITH<br>.STUDIO</div>
+    <div id="s6s" style="position:absolute;left:64px;top:1010px;font-family:'GMon';font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:#c9c9c9">Concept dossier 2026</div>
+    <div id="s6c" style="position:absolute;left:64px;top:1070px;font-family:'GMon';font-size:16px;letter-spacing:.26em;text-transform:uppercase;color:#c9c9c9">Design &amp; code — <b style="color:#ff5a1f;font-weight:500">OTZUKI</b></div>
+    <div class="swatchRow" id="s6w" style="left:64px;top:1150px;gap:14px">
+      <span class="sw sw1"></span><span class="sw sw2"></span><span class="sw sw3"></span><span class="sw sw4"></span>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const tw = (t, a, b) => cl((t - a) / (b - a));
+  const eOut = (x) => 1 - Math.pow(1 - x, 3);
+  const eExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const place = (el, x, y, w, h) => { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; };
+
+  const FEATS = [
+    ['01', 'Next.js 16', 'Static output'],
+    ['02', 'React 19', 'Client islands'],
+    ['03', 'Zero UI libraries', 'CSS + tokens'],
+    ['04', 'Four themes', 'One codebase'],
+    ['05', 'SVG graphics', 'From data'],
+    ['06', 'Ten routes', 'Four dossiers'],
+    ['07', 'WCAG-aware', 'Keyboard + focus'],
+    ['08', 'Reduced motion', '+ safe area'],
+  ];
+  const g = $('s5g');
+  FEATS.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'fRow';
+    el.innerHTML = '<span class="fn">' + c[0] + '</span><span class="ft">' + c[1] + '</span><span class="fd">' + c[2] + '</span>';
+    g.appendChild(el);
+  });
+
+  const PHONE_W = 620, PHONE_H = 1342, PHONE_X = 230, PHONE_Y = 330, BORDER = 24;
+  const INNER_W = PHONE_W - BORDER, INNER_H = PHONE_H - BORDER;
+  let G = {};
+
+  function layout() {
+    place($('s2p'), PHONE_X, PHONE_Y, PHONE_W, PHONE_H);
+    place($('s3p'), PHONE_X, PHONE_Y, PHONE_W, PHONE_H);
+    place($('s4p'), 60, 330, 520, 1125);
+    place($('sdm'), 60, 470, 960, 38 + 600);
+    $('sdb').style.height = 600 + 'px';
+    $('s3img').style.width = INNER_W + 'px';
+    $('s3pin').querySelector('img').style.width = INNER_W + 'px';
+    G.s3 = { max: Math.round(INNER_W * $('s3img').naturalHeight / $('s3img').naturalWidth) - INNER_H };
+  }
+
+  function prog(t, segs) {
+    let v = segs[0][2];
+    for (const [a, b, f0, f1] of segs) if (t >= a) v = lerp(f0, f1, eIO(tw(t, a, b)));
+    return v;
+  }
+
+  (() => {
+    const M = ['Shaded', 'Wireframe', 'X-Ray', 'Solar'];
+    const box = $('sdmodes');
+    M.forEach((m, i) => {
+      const el = document.createElement('span');
+      el.textContent = m;
+      el.style.cssText = "flex:1;display:flex;align-items:center;justify-content:center;height:52px;border:1px solid rgba(255,255,255,.16);font-family:'GMon';font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#8b8b92";
+      el.dataset.i = String(i);
+      box.appendChild(el);
+    });
+  })();
+
+  function sd(t) {
+    $('halo').style.opacity = 0.38 * (1 - tw(t, 4.4, 5.0));
+    const k = eOut(tw(t, 0.1, 0.65));
+    $('sdk').style.opacity = k;
+    $('sdt').style.opacity = k; $('sdt').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    const p = eExpo(tw(t, 0.1, 1.1));
+    $('sdm').style.transform = 'translateY(' + (1 - p) * 90 + 'px)';
+    $('sdm').style.opacity = cl(tw(t, 0.1, 0.55));
+    $('sdc').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 2.2, 2.9))) * 100) + '% 0 0)';
+    const h = eOut(tw(t, 1.0, 1.45)) * (1 - tw(t, 4.2, 4.6));
+    const R = [281, 512, 573, 35], K = 960 / 1440;
+    place($('sdh'), 60 + R[0] * K - 4, 470 + 38 + R[1] * K - 4, R[2] * K + 8, R[3] * K + 8);
+    $('sdh').style.opacity = h;
+    $('sdh').style.transform = 'scale(' + lerp(0.97, 1, h) + ')';
+    const mi = t < 2.45 ? 0 : 1;
+    const mk = eOut(tw(t, 1.4, 1.9));
+    $('sdmodes').style.opacity = mk;
+    $('sdmodes').querySelectorAll('span').forEach((el, i) => {
+      const on = i === mi;
+      el.style.background = on ? '#ff5a1f' : 'transparent';
+      el.style.borderColor = on ? '#ff5a1f' : 'rgba(255,255,255,.16)';
+      el.style.color = on ? '#0b0b0c' : '#8b8b92';
+    });
+    const n = eOut(tw(t, 1.2, 1.75));
+    $('sdn').style.opacity = n; $('sdn').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  const scenes = [
+    { id: 's1', dur: 2.4, render: s1 },
+    { id: 'sd', dur: 5.0, render: sd },
+    { id: 's2', dur: 4.2, render: s2 },
+    { id: 's3', dur: 5.6, render: s3 },
+    { id: 's4', dur: 5.6, render: s4 },
+    { id: 's5', dur: 5.4, render: s5 },
+    { id: 's6', dur: 2.8, render: s6 },
+  ];
+  let start = 0;
+  scenes.forEach((s) => { s.start = start; start += s.dur; });
+  const TOTAL = start;
+
+  function s1(t) {
+    $('halo').style.opacity = 0.42 * eIO(tw(t, 0.05, 1.4));
+    $('r1').style.width = Math.round(lerp(0, 150, eOut(tw(t, 0.05, 0.7)))) + 'px';
+    const k = eOut(tw(t, 0.2, 0.8));
+    $('k1').style.opacity = k; $('k1').style.transform = 'translateY(' + (1 - k) * 16 + 'px)';
+    $('t1').style.transform = 'translateY(' + (1 - eExpo(tw(t, 0.3, 1.25))) * 220 + 'px)';
+    const s = eOut(tw(t, 0.9, 1.5));
+    $('s1s').style.opacity = s; $('s1s').style.transform = 'translateY(' + (1 - s) * 18 + 'px)';
+    const w = eOut(tw(t, 1.1, 1.7));
+    $('s1w').style.opacity = w;
+    $('s1c').style.opacity = eOut(tw(t, 1.35, 1.95));
+  }
+
+  function s2(t) {
+    $('halo').style.opacity = 0.4 * (1 - tw(t, 3.6, 4.2));
+    const k = eOut(tw(t, 0.1, 0.65));
+    $('s2k').style.opacity = k;
+    $('s2t').style.opacity = k; $('s2t').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    const p = eExpo(tw(t, 0.1, 1.1));
+    $('s2p').style.transform = 'translateY(' + (1 - p) * 110 + 'px)';
+    $('s2p').style.opacity = cl(tw(t, 0.1, 0.55));
+    $('s2img').style.transform = 'scale(' + lerp(1, 1.05, eIO(tw(t, 0.6, 4.2))) + ')';
+    $('s2img').style.transformOrigin = '50% 22%';
+    const n = eOut(tw(t, 0.9, 1.45));
+    $('s2n').style.opacity = n; $('s2n').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s3(t) {
+    $('halo').style.opacity = 0.38 * (1 - tw(t, 5.0, 5.6));
+    const k = eOut(tw(t, 0.1, 0.65));
+    $('s3k').style.opacity = k;
+    $('s3t').style.opacity = k; $('s3t').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    const p = eExpo(tw(t, 0.1, 1.1));
+    $('s3p').style.transform = 'translateY(' + (1 - p) * 110 + 'px)';
+    $('s3p').style.opacity = cl(tw(t, 0.1, 0.55));
+    const v = prog(t, [[0.9, 2.6, 0, 0.34], [3.2, 5.0, 0.34, 0.72]]);
+    $('s3img').style.transform = 'translate3d(0,' + -Math.round(G.s3.max * v) + 'px,0)';
+    const n = eOut(tw(t, 0.9, 1.45));
+    $('s3n').style.opacity = n; $('s3n').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s4(t) {
+    $('halo').style.opacity = 0.34 * (1 - tw(t, 5.0, 5.6));
+    const k = eOut(tw(t, 0.1, 0.65));
+    $('s4k').style.opacity = k;
+    $('s4t').style.opacity = k; $('s4t').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    const p = eExpo(tw(t, 0.15, 1.2));
+    $('s4p').style.transform = 'translateY(' + (1 - p) * 90 + 'px)';
+    $('s4p').style.opacity = cl(tw(t, 0.15, 0.6));
+    const idx = Math.min(3, Math.floor(tw(t, 0.8, 5.2) * 4));
+    ['s4b', 's4c', 's4d'].forEach((id, j) => {
+      const t0 = 1.5 + j * 1.25;
+      $(id).style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, t0, t0 + 0.5))) * 100) + '% 0 0)';
+      $(id).style.zIndex = String(2 + j);
+    });
+    const l = eOut(tw(t, 0.5, 1.1));
+    $('s4list').style.opacity = l;
+    $('s4list').style.transform = 'translateX(' + (1 - l) * 40 + 'px)';
+    $('s4list').querySelectorAll('.tRow').forEach((r, i) => {
+      const on = i === idx;
+      r.querySelector('.nm').style.color = on ? '#f2efe9' : '#3f3f45';
+      r.querySelector('.sq').style.background = on ? ['#ff5a1f', '#f1efe9', '#b7382c', '#d9c7a8'][i] : '#2a2a2e';
+      r.querySelector('.ix').style.color = on ? '#ff5a1f' : '#45454a';
+    });
+    const n = eOut(tw(t, 1.0, 1.55));
+    $('s4n').style.opacity = n; $('s4n').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s5(t) {
+    $('halo').style.opacity = 0.26 * (1 - tw(t, 4.8, 5.4));
+    const k = eOut(tw(t, 0.1, 0.6));
+    $('s5k').style.opacity = k;
+    $('s5t').style.opacity = k; $('s5t').style.transform = 'translateY(' + (1 - k) * 18 + 'px)';
+    const rows = g.children;
+    for (let i = 0; i < rows.length; i++) {
+      place(rows[i], 64, 380 + i * 128, 952, 104);
+      const q = eOut(tw(t, 0.3 + i * 0.075, 0.65 + i * 0.075));
+      rows[i].style.opacity = q;
+      rows[i].style.transform = 'translateY(' + (1 - q) * 30 + 'px)';
+    }
+    const n = eOut(tw(t, 1.2, 1.7));
+    $('s5n').style.opacity = n; $('s5n').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
+  }
+
+  function s6(t) {
+    $('halo').style.opacity = 0.3 * (1 - tw(t, 2.3, 2.8));
+    $('s6r').style.width = Math.round(lerp(0, 150, eOut(tw(t, 0.05, 0.7)))) + 'px';
+    const k = eExpo(tw(t, 0.15, 1.1));
+    $('s6t').style.transform = 'translateY(' + (1 - k) * 70 + 'px)';
+    $('s6t').style.opacity = cl(tw(t, 0.1, 0.45));
+    const s = eOut(tw(t, 0.8, 1.3));
+    $('s6s').style.opacity = s;
+    const c = eOut(tw(t, 1.0, 1.5));
+    $('s6c').style.opacity = c;
+    const w = eOut(tw(t, 1.2, 1.7));
+    $('s6w').style.opacity = w;
+  }
+
+  window.TOTAL = TOTAL;
+  window.renderFrame = function (t) {
+    $('halo').style.opacity = 0;
+    for (const sc of scenes) {
+      const el = $(sc.id);
+      const local = t - sc.start;
+      const vis = local > -0.45 && local < sc.dur + 0.45;
+      if (!vis) { el.style.display = 'none'; continue; }
+      el.style.display = 'block';
+      el.style.opacity = Math.min(cl((local + 0.05) / 0.4), cl((sc.dur - local + 0.05) / 0.4));
+      sc.render(local);
+    }
+  };
+  window.renderFrame(0);
+  window.READY = Promise.all([
+    document.fonts.ready,
+    ...Array.from(document.images).map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))),
+  ]).then(() => { layout(); window.renderFrame(0); return true; });
+})();
+</script>
+</body>
+</html>
+
+
+
+
