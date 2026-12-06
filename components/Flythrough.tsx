@@ -1,9 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { stages } from '@/lib/data';
 import styles from './flythrough.module.css';
+
+const ASSET_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const VIDEO_SRC = `${ASSET_BASE}/media/spatial-flythrough.mp4`;
+const POSTER_SRC = `${ASSET_BASE}/media/spatial-flythrough-poster.jpg`;
+const STAGE_TIMES = [0, 11, 18, 24];
 
 const beaconPositions = [
   [
@@ -133,6 +138,7 @@ export default function Flythrough() {
   const [playing, setPlaying] = useState(false);
   const [velocity, setVelocity] = useState(0.85);
   const [beacon, setBeacon] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const stage = stages[index];
   const progress = ((index + 1) / stages.length) * 100;
 
@@ -141,14 +147,33 @@ export default function Flythrough() {
   }, [index]);
 
   useEffect(() => {
-    if (!playing) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % stages.length);
-    }, Math.round(6000 / velocity));
-    return () => window.clearInterval(id);
-  }, [playing, velocity]);
+    const video = videoRef.current;
+    if (!video) return;
+    video.playbackRate = velocity / 0.85;
+  }, [velocity]);
 
-  const go = (next: number) => setIndex((next + stages.length) % stages.length);
+  useEffect(() => {
+    videoRef.current?.play().catch(() => {});
+  }, []);
+
+  const seekTo = (next: number) => {
+    const resolved = (next + stages.length) % stages.length;
+    setIndex(resolved);
+    const video = videoRef.current;
+    if (video) video.currentTime = STAGE_TIMES[resolved] ?? 0;
+  };
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      if (video.ended || video.currentTime >= (video.duration || 0) - 0.25) video.currentTime = 0;
+      void video.play();
+    } else {
+      video.pause();
+    }
+  };
+
   const activeBeacon = stage.beacons.find((item) => item.code === beacon) ?? null;
 
   return (
@@ -176,7 +201,7 @@ export default function Flythrough() {
               className={`${styles.stageBtn} ${index === itemIndex ? styles.stageBtnActive : ''}`}
               aria-pressed={index === itemIndex}
               aria-label={`Stage ${item.code}: ${item.title}`}
-              onClick={() => setIndex(itemIndex)}
+              onClick={() => seekTo(itemIndex)}
             >
               <span className={styles.stageDot} />
               <span>
@@ -195,11 +220,26 @@ export default function Flythrough() {
 
       <div className={styles.workspace}>
         <section className={styles.viewer} aria-label={`${stage.title} viewport`}>
-          <img
-            key={stage.id}
-            src={stage.image}
-            alt={stage.alt}
-            className={`${styles.image} ${styles[`image_${stage.diagram}`]}`}
+          <video
+            ref={videoRef}
+            src={VIDEO_SRC}
+            poster={POSTER_SRC}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`Flythrough viewport: ${stage.title}`}
+            className={`${styles.image} ${styles.imageVideo}`}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onTimeUpdate={(event) => {
+              const t = event.currentTarget.currentTime;
+              let next = 0;
+              for (let i = 0; i < STAGE_TIMES.length; i += 1) {
+                if (t >= STAGE_TIMES[i]) next = i;
+              }
+              setIndex((current) => (current === next ? current : next));
+            }}
           />
           <div className={styles.duotone} aria-hidden="true" />
           <div className={styles.scrim} aria-hidden="true" />
@@ -276,13 +316,13 @@ export default function Flythrough() {
           </div>
 
           <div className={styles.player} role="group" aria-label="Flythrough playback">
-            <button type="button" onClick={() => go(index - 1)}>
+            <button type="button" onClick={() => seekTo(index - 1)}>
               <span aria-hidden="true">←</span> PREV_SPACE
             </button>
             <button
               type="button"
               className={styles.playBtn}
-              onClick={() => setPlaying((value) => !value)}
+              onClick={togglePlay}
               aria-pressed={playing}
             >
               <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
@@ -290,7 +330,7 @@ export default function Flythrough() {
               </svg>
               {playing ? 'PAUSE FLYTHROUGH' : 'PLAY AUTOMATIC FLYTHROUGH'}
             </button>
-            <button type="button" onClick={() => go(index + 1)}>
+            <button type="button" onClick={() => seekTo(index + 1)}>
               NEXT_SPACE <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -390,7 +430,7 @@ export default function Flythrough() {
             />
             <div className={styles.paramMeta}>
               <span>MIN 0.40</span>
-              <span>AUTO {Math.round(6000 / velocity / 100) / 10}S / STAGE</span>
+              <span>RATE {(velocity / 0.85).toFixed(2)}×</span>
               <span>MAX 2.00</span>
             </div>
           </div>

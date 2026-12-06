@@ -176,6 +176,10 @@
   animation: frameIn 420ms ease-out;
 }
 
+.imageVideo {
+  filter: grayscale(0.72) contrast(1.06) brightness(0.92) saturate(0.4);
+}
+
 @keyframes frameIn {
   from {
     opacity: 0.2;
@@ -185,24 +189,6 @@
     opacity: 1;
     transform: scale(1);
   }
-}
-
-.image_approach {
-  filter: grayscale(0.8) contrast(1.06) brightness(0.9) saturate(0.4);
-  object-position: 55% 55%;
-}
-
-.image_atrium {
-  filter: grayscale(0.86) contrast(1.1) brightness(0.9) saturate(0.35);
-}
-
-.image_vault {
-  filter: grayscale(1) contrast(1.16) brightness(0.86);
-}
-
-.image_roof {
-  filter: grayscale(0.84) contrast(1.08) brightness(0.94) saturate(0.3);
-  object-position: 60% 40%;
 }
 
 .duotone {
