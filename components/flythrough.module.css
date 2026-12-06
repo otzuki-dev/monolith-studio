@@ -188,20 +188,20 @@
 }
 
 .image_approach {
-  filter: grayscale(0.8) contrast(1.06) brightness(0.76) saturate(0.4);
+  filter: grayscale(0.8) contrast(1.06) brightness(0.9) saturate(0.4);
   object-position: 55% 55%;
 }
 
 .image_atrium {
-  filter: grayscale(0.86) contrast(1.1) brightness(0.78) saturate(0.35);
+  filter: grayscale(0.86) contrast(1.1) brightness(0.9) saturate(0.35);
 }
 
 .image_vault {
-  filter: grayscale(1) contrast(1.22) brightness(0.62);
+  filter: grayscale(1) contrast(1.16) brightness(0.86);
 }
 
 .image_roof {
-  filter: grayscale(0.84) contrast(1.08) brightness(0.8) saturate(0.3);
+  filter: grayscale(0.84) contrast(1.08) brightness(0.94) saturate(0.3);
   object-position: 60% 40%;
 }
 

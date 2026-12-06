@@ -18,6 +18,7 @@ const viewTabs = [
 type ViewId = (typeof viewTabs)[number]['id'];
 
 const azimuths = [342, 128, 318, 96];
+const ASSET_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export default function ArchiveExplorer() {
   const [selected, setSelected] = useState(0);
@@ -153,7 +154,7 @@ export default function ArchiveExplorer() {
               hidden={view !== 'material'}
             >
               <img
-                src="/images/02_projects_blueprints_dossier-2.jpg"
+                src={`${ASSET_BASE}/images/02_projects_blueprints_dossier-2.jpg`}
                 alt={`Board-formed concrete specimen representing ${specimen.name}.`}
                 className={`${styles.render} ${styles.materialRender}`}
               />
@@ -204,32 +205,34 @@ export default function ArchiveExplorer() {
                 </div>
               </div>
 
-              <div className={styles.hudBottom}>
-                <div className={styles.scaleBar}>
-                  <div className={styles.scaleLabels}>
-                    <span>0.0M</span>
-                    <span>5.0M</span>
-                    <span>10.0M</span>
-                    <b>20.0M</b>
+              {view !== 'material' && (
+                <div className={styles.hudBottom}>
+                  <div className={styles.scaleBar}>
+                    <div className={styles.scaleLabels}>
+                      <span>0.0M</span>
+                      <span>5.0M</span>
+                      <span>10.0M</span>
+                      <b>20.0M</b>
+                    </div>
+                    <div className={styles.scaleBlocks}>
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <div className={styles.scaleMeta}>
+                      <span>RATIO 1:100 METRIC</span>
+                      <span>SNAP_GRID: 500MM</span>
+                    </div>
                   </div>
-                  <div className={styles.scaleBlocks}>
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <div className={styles.scaleMeta}>
-                    <span>RATIO 1:100 METRIC</span>
-                    <span>SNAP_GRID: 500MM</span>
+                  <div className={styles.spanPill}>
+                    <span className={styles.dot} />
+                    <span className="monoSm">
+                      SPAN: {project.spans}M // CLEAR: {project.diagram.clearHeight.toFixed(2)}M
+                    </span>
                   </div>
                 </div>
-                <div className={styles.spanPill}>
-                  <span className={styles.dot} />
-                  <span className="monoSm">
-                    SPAN: {project.spans}M // CLEAR: {project.diagram.clearHeight.toFixed(2)}M
-                  </span>
-                </div>
-              </div>
+              )}
             </div>
           </div>
 
