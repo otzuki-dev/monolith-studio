@@ -506,16 +506,17 @@
     $('s5Mock').style.transform = 'translateY(' + (1 - enter) * 60 + 'px) scale(' + lerp(0.975, 1, enter) + ')';
     $('s5Mock').style.opacity = cl(tw(t, 0, 0.4));
     $('s5b').style.clipPath = 'inset(0 ' + Math.round((1 - eIO(tw(t, 3.4, 4.0))) * 100) + '% 0 0)';
-    hlBox($('s5H1'), R.tabs, eOut(tw(t, 0.9, 1.4)) * (1 - tw(t, 3.0, 3.4)), undefined, K2, K);
+    hlBox($('s5H1'), R.tabs, eOut(tw(t, 0.9, 1.4)) * (1 - tw(t, 3.0, 3.4)), undefined, K2, K2);
     hlBox($('s5H2'), R.metrics, eOut(tw(t, 4.4, 4.9)), undefined, K2, K);
     const cx = (r) => MOCK_X + (r[0] + r[2] / 2) * K2;
-    const cy = (r) => MOCK_Y + CHROME + (r[1] + r[3] / 2) * K;
+    const cyTabs = (r) => MOCK_Y + CHROME + (r[1] + r[3] / 2) * K2;
+    const cyMetrics = (r) => MOCK_Y + CHROME + (r[1] + r[3] / 2) * K;
     cursor($('s5Cur'), t, [
-      [0.8, cx(R.tabs) + 160, cy(R.tabs)],
-      [1.6, cx(R.tabs) - 200, cy(R.tabs)],
-      [3.0, cx(R.tabs) - 200, cy(R.tabs)],
-      [4.2, cx(R.metrics), cy(R.metrics)],
-      [6.8, cx(R.metrics), cy(R.metrics)],
+      [0.8, cx(R.tabs) + 160, cyTabs(R.tabs)],
+      [1.6, cx(R.tabs) - 200, cyTabs(R.tabs)],
+      [3.0, cx(R.tabs) - 200, cyTabs(R.tabs)],
+      [4.2, cx(R.metrics), cyMetrics(R.metrics)],
+      [6.8, cx(R.metrics), cyMetrics(R.metrics)],
     ], [1.6, 4.2]);
     const n = eOut(tw(t, 1.2, 1.8));
     $('s5N').style.opacity = n; $('s5N').style.transform = 'translateY(' + (1 - n) * 20 + 'px)';
