@@ -25,6 +25,7 @@ export default function HudStatus() {
       </div>
       <span className={styles.statusAltLeft}>Monolith — Spatial &amp; Architectural Practice</span>
       <span className={styles.statusAltRight}>Oslo / Kyoto / Zurich — MMXXVI</span>
+      <span className={styles.conceptBadge}>Concept · Fictional demo data</span>
     </footer>
   );
 }

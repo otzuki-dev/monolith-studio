@@ -286,6 +286,24 @@
   color: var(--text-soft);
 }
 
+.conceptBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--accent-line);
+  background: var(--panel-bg);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--accent-soft);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .markers {
   display: flex;
   align-items: center;

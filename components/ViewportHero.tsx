@@ -213,7 +213,10 @@ export default function ViewportHero() {
             <span className="plus">+</span> SPATIAL RESEARCH PROGRAM 2024
           </span>
           <h1 className={styles.wordmark}>Monolith</h1>
-          <p className={styles.tagline}>Interactive Spatial Research &amp; Brutalist Forms</p>
+          <p className={styles.tagline}>
+            <span className={styles.conceptBadge}>Concept · Fictional demo data</span>
+            Interactive Spatial Research &amp; Brutalist Forms
+          </p>
           <p className={styles.standfirst}>
             Heavy things, held carefully. A spatial and architectural practice working between
             Oslo, Kyoto and Zurich — massing studies, structural prototypes and buildings that

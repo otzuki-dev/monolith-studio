@@ -339,7 +339,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   min-height: var(--status-h);
   padding: 0 var(--pad);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -373,6 +374,45 @@
 
 .statusSep {
   color: var(--divider);
+}
+
+.statusLeft,
+.statusAltLeft {
+  order: 1;
+}
+
+.statusRight,
+.statusAltRight {
+  order: 3;
+}
+
+.conceptBadge {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--accent-line);
+  background: var(--panel-bg);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .conceptBadge {
+    order: -1;
+    flex: 1 0 100%;
+    justify-content: center;
+    padding: 2px 0 5px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
 }
 
 @media (max-width: 900px) {
